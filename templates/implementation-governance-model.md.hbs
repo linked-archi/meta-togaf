@@ -1,0 +1,53 @@
+---
+title: "Implementation Governance Model"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Implementation Governance Model
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | TOGAF |
+
+---
+
+## 1. Deliverables & Compliance
+
+Architecture deliverables and their compliance status.
+
+{{#if views.deliverables.diagram}}
+![Deliverables & Compliance]({{views.deliverables.diagram}})
+{{/if}}
+
+| Deliverable | Description | Work Package |
+|-------------|-------------|--------------|
+{{#each deliverables}}
+| {{this.label}} | {{this.description}} | {{this.workPackage}} |
+{{/each}}
+
+---
+
+## 2. Contracts & Measures
+
+Service contracts and performance measures.
+
+{{#if views.contractsMeasures.diagram}}
+![Contracts & Measures]({{views.contractsMeasures.diagram}})
+{{/if}}
+
+| Element | Type | Description | Tracks |
+|---------|------|-------------|--------|
+{{#each contractsMeasures}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.tracks}} |
+{{/each}}

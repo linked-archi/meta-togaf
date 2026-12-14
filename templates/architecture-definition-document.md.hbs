@@ -1,0 +1,101 @@
+---
+title: "Architecture Definition Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Architecture Definition Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | TOGAF |
+
+---
+
+## 1. Business Architecture
+
+Organizations, actors, roles, services, functions, processes.
+
+{{#if views.businessArchitecture.diagram}}
+![Business Architecture]({{views.businessArchitecture.diagram}})
+{{/if}}
+
+| Element | Type | Description |
+|---------|------|-------------|
+{{#each businessArchitecture}}
+| {{this.label}} | {{this.type}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 2. Data Architecture
+
+Data entities, logical and physical data components.
+
+{{#if views.dataArchitecture.diagram}}
+![Data Architecture]({{views.dataArchitecture.diagram}})
+{{/if}}
+
+| Element | Type | Description | Accessed By |
+|---------|------|-------------|-------------|
+{{#each dataArchitecture}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.accesses}} |
+{{/each}}
+
+---
+
+## 3. Application Architecture
+
+Logical and physical application components, services, interfaces.
+
+{{#if views.applicationArchitecture.diagram}}
+![Application Architecture]({{views.applicationArchitecture.diagram}})
+{{/if}}
+
+| Element | Type | Description | Supports |
+|---------|------|-------------|----------|
+{{#each applicationArchitecture}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.supports}} |
+{{/each}}
+
+---
+
+## 4. Technology Architecture
+
+Logical and physical technology components, services, platforms.
+
+{{#if views.technologyArchitecture.diagram}}
+![Technology Architecture]({{views.technologyArchitecture.diagram}})
+{{/if}}
+
+| Element | Type | Description | Supports |
+|---------|------|-------------|----------|
+{{#each technologyArchitecture}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.supports}} |
+{{/each}}
+
+---
+
+## 5. Gap Analysis
+
+Gaps between baseline and target architectures.
+
+{{#if views.gapAnalysis.diagram}}
+![Gap Analysis]({{views.gapAnalysis.diagram}})
+{{/if}}
+
+| Gap | Description | Migrates From | Migrates To |
+|-----|-------------|---------------|-------------|
+{{#each gapAnalysis}}
+| {{this.label}} | {{this.description}} | {{this.migratesFrom}} | {{this.migratesTo}} |
+{{/each}}

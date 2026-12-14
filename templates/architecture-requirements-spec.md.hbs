@@ -1,0 +1,69 @@
+---
+title: "Architecture Requirements Specification"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Architecture Requirements Specification
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | TOGAF |
+
+---
+
+## 1. Drivers, Goals & Objectives
+
+Business drivers, goals, and measurable objectives.
+
+{{#if views.driversGoals.diagram}}
+![Drivers, Goals & Objectives]({{views.driversGoals.diagram}})
+{{/if}}
+
+| Element | Type | Description |
+|---------|------|-------------|
+{{#each driversGoals}}
+| {{this.label}} | {{this.type}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 2. Architecture Principles
+
+Principles governing the architecture.
+
+{{#if views.principles.diagram}}
+![Architecture Principles]({{views.principles.diagram}})
+{{/if}}
+
+| Principle | Description |
+|-----------|-------------|
+{{#each principles}}
+| {{this.label}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 3. Requirements & Constraints
+
+Architecture requirements, constraints, and assumptions.
+
+{{#if views.requirements.diagram}}
+![Requirements & Constraints]({{views.requirements.diagram}})
+{{/if}}
+
+| Requirement | Type | Description | Governs |
+|-------------|------|-------------|---------|
+{{#each requirements}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.governs}} |
+{{/each}}

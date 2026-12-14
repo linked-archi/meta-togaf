@@ -1,0 +1,48 @@
+{
+  "id": "meta-togaf",
+  "requires": [
+    "meta-core"
+  ],
+  "assets": [
+    {
+      "file": "10/togaf10-onto.ttl",
+      "namespace": "https://meta.linked.archi/togaf/onto#"
+    },
+    {
+      "file": "10/togaf10-tax.ttl",
+      "namespace": "https://meta.linked.archi/togaf/tax#"
+    },
+    {
+      "file": "9.2/togaf9.2-onto.ttl",
+      "namespace": "https://meta.linked.archi/togaf9/onto#"
+    },
+    {
+      "file": "9.2/togaf9.2-tax.ttl",
+      "namespace": "https://meta.linked.archi/togaf9/tax#"
+    },
+    {
+      "file": "togaf-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/togaf/deliverable-templates#"
+    },
+    {
+      "file": "togaf-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/togaf/metamodel#"
+    },
+    {
+      "file": "togaf-shapes.ttl",
+      "namespace": "https://meta.linked.archi/togaf/shapes#"
+    },
+    {
+      "file": "togaf-vp.ttl",
+      "namespace": "https://meta.linked.archi/togaf/viewpoints#"
+    }
+  ],
+  "staticAssets": [],
+  "files": [
+    "templates/architecture-definition-document.md.hbs",
+    "templates/architecture-requirements-spec.md.hbs",
+    "templates/architecture-roadmap.md.hbs",
+    "templates/architecture-vision.md.hbs",
+    "templates/implementation-governance-model.md.hbs"
+  ]
+}
