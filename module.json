@@ -34,7 +34,13 @@
     },
     {
       "file": "togaf-vp.ttl",
-      "namespace": "https://meta.linked.archi/togaf/viewpoints#"
+      "namespace": "https://meta.linked.archi/togaf/viewpoints#",
+      "previousVersions": [
+        {
+          "version": "9.2.0",
+          "file": "versions/9.2.0/togaf-vp.ttl"
+        }
+      ]
     }
   ],
   "staticAssets": [],
