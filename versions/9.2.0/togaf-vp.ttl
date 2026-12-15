@@ -1,0 +1,41 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix togaf:   <https://meta.linked.archi/togaf/metamodel#> .
+@prefix togvp:   <https://meta.linked.archi/togaf/viewpoints#> .
+
+<https://meta.linked.archi/togaf/viewpoints#>
+    rdf:type                      owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/viewpoints#" ;
+    vann:preferredNamespacePrefix "togvp" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dc:title                      "TOGAF 9.2 Viewpoints"@en ;
+    dc:description                "TOGAF 9.2 architecture viewpoints as Linked.Archi Viewpoint individuals."@en ;
+    dcterms:created               "2019-03-17"^^xsd:date ;
+    dcterms:modified              "2026-04-12"^^xsd:date ;
+    dc:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    dc:source                     <https://pubs.opengroup.org/architecture/togaf9-doc/arch/chap31.html> ;
+    prov:wasDerivedFrom           <https://pubs.opengroup.org/architecture/togaf9-doc/arch/chap31.html> ;
+    owl:versionIRI                <https://meta.linked.archi/togaf/viewpoints/9.2.0#> ;
+    owl:versionInfo               "9.2.0"@en ;
+.
+
+togvp:PrinciplesCatalog
+    a                    arch:Viewpoint ;
+    skos:prefLabel       "Principles Catalog"@en ;
+    arch:includesConcept togaf:Principle ;
+    skos:definition      '''The Principles catalog captures principles of the Business and Architecture Principles
+that describe what a "good" solution or architecture should look like. Principles are used to evaluate and agree
+an outcome for architecture decision points.'''@en ;
+.
