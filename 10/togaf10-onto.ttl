@@ -37,7 +37,7 @@ Data Architecture, Application Architecture, Technology Architecture, and
 Implementation & Migration.'''@en ;
     dcterms:created               "2026-05-11"^^xsd:date ;
     dcterms:issued                "2026-05-11"^^xsd:date ;
-    dcterms:modified              "2026-11-22"^^xsd:date ;
+    dcterms:modified              "2026-12-25"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en,
                                   <https://linked.archi> ;
     bibo:status                   "draft" ;
@@ -48,7 +48,10 @@ Implementation & Migration.'''@en ;
     owl:priorVersion              <https://meta.linked.archi/togaf9/onto#> ;
     schema:citation               "Linked.Archi TOGAF 10 Enterprise Metamodel" ;
     skos:changeNote               '''2026-11-22: usedBy is a subproperty of the core's arch:dependencyOf and dependsOn
-of arch:dependsOn (core 0.7.0), so a question about dependencies follows them with the core's (DD-44).'''@en ;
+of arch:dependsOn (core 0.7.0), so a question about dependencies follows them with the core's (DD-44).'''@en,
+                                  '''2026-12-25: each relationship has a relationship class named after its predicate
+and a qualified property (supports, Supports, qualifiedSupports), so that a modelling tool can offer and draw it
+and a model can give it properties of its own. The predicates are unchanged.'''@en ;
 .
 
 
@@ -441,7 +444,38 @@ an overall result for a customer, stakeholder, or end-user.'''@en ;
 
 
 #################################################################
-# Relationships (owl:ObjectProperty)
+# Relationships
+#
+# Each relationship has three declarations, in this order: the
+# predicate that states it between two elements (:supports), the
+# relationship class named after the predicate (:Supports), and the
+# qualified property that leads from the source element to a
+# relationship resource (:qualifiedSupports). A model always states
+# the predicate, and a relationship resource beside it where the
+# relationship is drawn or has properties of its own:
+#
+#   ex:a togaf:supports ex:b .
+#   ex:a togaf:qualifiedSupports ex:rel-1 .
+#   ex:rel-1 a togaf:Supports ;
+#       arch:source ex:a ;
+#       arch:target ex:b ;
+#       rdf:reifies <<( ex:a togaf:supports ex:b )>> .
+#
+# A relationship class's typical ends are its predicate's
+# (arch:domainIncludes, arch:rangeIncludes).
+#
+# The predicates model the relationships of the TOGAF Enterprise
+# Metamodel. TOGAF 10, the 10th Edition of the TOGAF Standard,
+# defines that metamodel in Chapter 2 of Architecture Content. The
+# header of this ontology names that chapter as its source
+# (dcterms:source):
+#
+#   https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html
+#
+# The relationship classes and the qualified properties are not
+# further relationships of the metamodel. Each is derived from its
+# predicate, because the relationship pattern of the Linked.Archi
+# core ontology asks for these two declarations as well.
 #################################################################
 
 :supports
@@ -452,12 +486,46 @@ an overall result for a customer, stakeholder, or end-user.'''@en ;
     arch:rangeIncludes  arch:Element ;
 .
 
+:Supports
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :supports ;
+    skos:prefLabel       "Supports"@en ;
+    skos:definition      '''Indicates that one element provides support for another.'''@en ;
+.
+
+:qualifiedSupports
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Supports ;
+    arch:unqualifiedForm :supports ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified supports"@en ;
+    skos:definition      '''Links the source of a Supports relationship to its relationship resource.'''@en ;
+.
+
 :realizes
     a                   owl:ObjectProperty ;
     skos:prefLabel      "realizes"@en ;
     skos:definition     '''Indicates that a physical component realizes a logical element.'''@en ;
     arch:domainIncludes arch:Element ;
     arch:rangeIncludes  arch:Element ;
+.
+
+:Realizes
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :realizes ;
+    skos:prefLabel       "Realizes"@en ;
+    skos:definition      '''Indicates that a physical component realizes a logical element.'''@en ;
+.
+
+:qualifiedRealizes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Realizes ;
+    arch:unqualifiedForm :realizes ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified realizes"@en ;
+    skos:definition      '''Links the source of a Realizes relationship to its relationship resource.'''@en ;
 .
 
 :governs
@@ -467,6 +535,24 @@ an overall result for a customer, stakeholder, or end-user.'''@en ;
 architecture element.'''@en ;
     arch:domainIncludes :MotivationElement ;
     arch:rangeIncludes  arch:Element ;
+.
+
+:Governs
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :governs ;
+    skos:prefLabel       "Governs"@en ;
+    skos:definition      '''Indicates that a principle, constraint, or requirement governs an
+architecture element.'''@en ;
+.
+
+:qualifiedGoverns
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Governs ;
+    arch:unqualifiedForm :governs ;
+    arch:domainIncludes  :MotivationElement ;
+    skos:prefLabel       "qualified governs"@en ;
+    skos:definition      '''Links the source of a Governs relationship to its relationship resource.'''@en ;
 .
 
 :usedBy
@@ -480,6 +566,23 @@ architecture element.'''@en ;
     arch:rangeIncludes  arch:Element ;
 .
 
+:UsedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :usedBy ;
+    skos:prefLabel       "Used By"@en ;
+    skos:definition      '''Indicates that an element is used by another element.'''@en ;
+.
+
+:qualifiedUsedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :UsedBy ;
+    arch:unqualifiedForm :usedBy ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified used by"@en ;
+    skos:definition      '''Links the source of a Used By relationship to its relationship resource.'''@en ;
+.
+
 :accesses
     a                   owl:ObjectProperty ;
     skos:prefLabel      "accesses"@en ;
@@ -487,6 +590,24 @@ architecture element.'''@en ;
 or data component.'''@en ;
     arch:domainIncludes :BusinessArchitectureElement ;
     arch:rangeIncludes  :DataArchitectureElement ;
+.
+
+:Accesses
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :accesses ;
+    skos:prefLabel       "Accesses"@en ;
+    skos:definition      '''Indicates that a process, function, or service accesses a data entity
+or data component.'''@en ;
+.
+
+:qualifiedAccesses
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Accesses ;
+    arch:unqualifiedForm :accesses ;
+    arch:domainIncludes  :BusinessArchitectureElement ;
+    skos:prefLabel       "qualified accesses"@en ;
+    skos:definition      '''Links the source of an Accesses relationship to its relationship resource.'''@en ;
 .
 
 :communicatesWith
@@ -498,6 +619,24 @@ elements.'''@en ;
     arch:rangeIncludes  :ApplicationArchitectureElement ;
 .
 
+:CommunicatesWith
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :communicatesWith ;
+    skos:prefLabel       "Communicates With"@en ;
+    skos:definition      '''Indicates a communication or data exchange relationship between two
+elements.'''@en ;
+.
+
+:qualifiedCommunicatesWith
+    a                    owl:ObjectProperty ;
+    rdfs:range           :CommunicatesWith ;
+    arch:unqualifiedForm :communicatesWith ;
+    arch:domainIncludes  :ApplicationArchitectureElement ;
+    skos:prefLabel       "qualified communicates with"@en ;
+    skos:definition      '''Links the source of a Communicates With relationship to its relationship resource.'''@en ;
+.
+
 :decomposesInto
     a                   owl:ObjectProperty ;
     skos:prefLabel      "decomposes into"@en ;
@@ -505,6 +644,24 @@ elements.'''@en ;
 of the same or related type.'''@en ;
     arch:domainIncludes arch:Element ;
     arch:rangeIncludes  arch:Element ;
+.
+
+:DecomposesInto
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :decomposesInto ;
+    skos:prefLabel       "Decomposes Into"@en ;
+    skos:definition      '''Indicates that an element is decomposed into finer-grained elements
+of the same or related type.'''@en ;
+.
+
+:qualifiedDecomposesInto
+    a                    owl:ObjectProperty ;
+    rdfs:range           :DecomposesInto ;
+    arch:unqualifiedForm :decomposesInto ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified decomposes into"@en ;
+    skos:definition      '''Links the source of a Decomposes Into relationship to its relationship resource.'''@en ;
 .
 
 :dependsOn
@@ -517,6 +674,24 @@ functioning or delivery.'''@en ;
     arch:rangeIncludes  arch:Element ;
 .
 
+:DependsOn
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :dependsOn ;
+    skos:prefLabel       "Depends On"@en ;
+    skos:definition      '''Indicates that one element depends on another for its correct
+functioning or delivery.'''@en ;
+.
+
+:qualifiedDependsOn
+    a                    owl:ObjectProperty ;
+    rdfs:range           :DependsOn ;
+    arch:unqualifiedForm :dependsOn ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified depends on"@en ;
+    skos:definition      '''Links the source of a Depends On relationship to its relationship resource.'''@en ;
+.
+
 :tracks
     a                   owl:ObjectProperty ;
     skos:prefLabel      "tracks"@en ;
@@ -524,6 +699,24 @@ functioning or delivery.'''@en ;
 achievement of a goal or capability.'''@en ;
     arch:domainIncludes :MotivationElement ;
     arch:rangeIncludes  arch:Element ;
+.
+
+:Tracks
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :tracks ;
+    skos:prefLabel       "Tracks"@en ;
+    skos:definition      '''Indicates that a measure or objective tracks the progress or
+achievement of a goal or capability.'''@en ;
+.
+
+:qualifiedTracks
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Tracks ;
+    arch:unqualifiedForm :tracks ;
+    arch:domainIncludes  :MotivationElement ;
+    skos:prefLabel       "qualified tracks"@en ;
+    skos:definition      '''Links the source of a Tracks relationship to its relationship resource.'''@en ;
 .
 
 :contains
@@ -535,6 +728,24 @@ another.'''@en ;
     arch:rangeIncludes  arch:Element ;
 .
 
+:Contains
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :contains ;
+    skos:prefLabel       "Contains"@en ;
+    skos:definition      '''Indicates a containment relationship where one element wholly contains
+another.'''@en ;
+.
+
+:qualifiedContains
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Contains ;
+    arch:unqualifiedForm :contains ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified contains"@en ;
+    skos:definition      '''Links the source of a Contains relationship to its relationship resource.'''@en ;
+.
+
 :isRealizedThrough
     a                   owl:ObjectProperty ;
     skos:prefLabel      "is realized through"@en ;
@@ -542,4 +753,22 @@ another.'''@en ;
 physical or implementation element.'''@en ;
     arch:domainIncludes arch:Element ;
     arch:rangeIncludes  arch:Element ;
+.
+
+:IsRealizedThrough
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isRealizedThrough ;
+    skos:prefLabel       "Is Realized Through"@en ;
+    skos:definition      '''Indicates that an abstract or logical element is realized through a
+physical or implementation element.'''@en ;
+.
+
+:qualifiedIsRealizedThrough
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsRealizedThrough ;
+    arch:unqualifiedForm :isRealizedThrough ;
+    arch:domainIncludes  arch:Element ;
+    skos:prefLabel       "qualified is realized through"@en ;
+    skos:definition      '''Links the source of an Is Realized Through relationship to its relationship resource.'''@en ;
 .

@@ -14,8 +14,8 @@
 <https://meta.linked.archi/togaf/tax#>
     a                skos:ConceptScheme ;
     skos:prefLabel   "TOGAF 10 Enterprise Metamodel Taxonomy"@en ;
-    dcterms:description  "Classification of TOGAF 10 entities by architecture domain."@en ;
-    skos:hasTopConcept :ByDomain ;
+    dcterms:description  "Classification of TOGAF 10 entities by architecture domain, and of the relationship types."@en ;
+    skos:hasTopConcept :ByDomain, :RelationshipKind ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
     dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/tax#" ;
@@ -23,7 +23,7 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF 10 Taxonomy"@en ;
     dcterms:created               "2026-05-11"^^xsd:date ;
-    dcterms:modified              "2026-05-11"^^xsd:date ;
+    dcterms:modified              "2026-12-25"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionInfo               "10.0"@en ;
@@ -75,3 +75,20 @@
     skos:prefLabel "Implementation & Migration"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
     rdfs:seeAlso togaf:ImplementationElement ;
     skos:narrower togaf:WorkPackage, togaf:Capability, togaf:ValueStream .
+
+
+## ── Relationship types ───────────────────────────────────────
+##
+## The relationship types of the ontology, in one group: this taxonomy
+## sorts them into no kinds of its own. The group is here so that a
+## tool lists them as the metamodel's.
+
+:RelationshipKind a skos:Concept ; skos:topConceptOf <https://meta.linked.archi/togaf/tax#> ;
+    skos:prefLabel "Relationship Kind"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> .
+
+:MetamodelRelationships a skos:Concept ; skos:broader :RelationshipKind ;
+    skos:prefLabel "Metamodel Relationships"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:narrower togaf:Supports, togaf:Realizes, togaf:Governs, togaf:UsedBy,
+                  togaf:Accesses, togaf:CommunicatesWith, togaf:DecomposesInto,
+                  togaf:DependsOn, togaf:Tracks, togaf:Contains,
+                  togaf:IsRealizedThrough .
