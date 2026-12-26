@@ -37,7 +37,7 @@ Data Architecture, Application Architecture, Technology Architecture, and
 Implementation & Migration.'''@en ;
     dcterms:created               "2026-05-11"^^xsd:date ;
     dcterms:issued                "2026-05-11"^^xsd:date ;
-    dcterms:modified              "2026-12-25"^^xsd:date ;
+    dcterms:modified              "2026-12-26"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en,
                                   <https://linked.archi> ;
     bibo:status                   "draft" ;
@@ -51,7 +51,10 @@ Implementation & Migration.'''@en ;
 of arch:dependsOn (core 0.7.0), so a question about dependencies follows them with the core's (DD-44).'''@en,
                                   '''2026-12-25: each relationship has a relationship class named after its predicate
 and a qualified property (supports, Supports, qualifiedSupports), so that a modelling tool can offer and draw it
-and a model can give it properties of its own. The predicates are unchanged.'''@en ;
+and a model can give it properties of its own. The predicates are unchanged.'''@en,
+                                  '''2026-12-26: the relationships are those of the table of relationships of
+the TOGAF Enterprise Metamodel (Architecture Content, Section 2.6), under the table's names and in its
+direction.'''@en ;
 .
 
 
@@ -446,13 +449,62 @@ an overall result for a customer, stakeholder, or end-user.'''@en ;
 #################################################################
 # Relationships
 #
+# The relationships are those of the TOGAF Enterprise Metamodel.
+# TOGAF 10, the 10th Edition of the TOGAF Standard, defines that
+# metamodel in Chapter 2 of Architecture Content. Section 2.6 of
+# that chapter, "TOGAF Enterprise Metamodel Relationships", lists
+# the relationships in a table. Each row of the table has a
+# source entity, a target entity and the name of the
+# relationship:
+#
+#   https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06
+#
+# Each name of the table is one predicate here. A statement runs
+# as a row of the table does, from the source entity to the
+# target entity.
+#
+#   - The local name is the table's name in camel case: "Is
+#     realized by" is :isRealizedBy.
+#   - The label (skos:prefLabel) is the table's name, with the
+#     capitals of this ontology's other labels: "is realized by"
+#     on the predicate and "Is Realized By" on the class.
+#   - The typical ends (arch:domainIncludes, arch:rangeIncludes)
+#     are the source entities and the target entities of the rows
+#     that have the name. They are hints for a modelling tool,
+#     and do not say which source goes with which target.
+#   - The definition says only which relationship of the
+#     metamodel the predicate is. The table gives a relationship
+#     a name and two entities, and no definition.
+#
+# Four names of the table are not written as that rule gives
+# them:
+#
+#   - "Used by" and "Is used by" are one predicate, :usedBy.
+#   - "Performs task in" and "Performs a task in" are one
+#     predicate, :performsTaskIn.
+#   - "Governs, measures" is :governsAndMeasures, after the name
+#     of the opposite row, "Is governed and measured by".
+#   - "Precedes, follows" is two predicates, :precedes and
+#     :follows, one for each of its two words.
+#
+# Two rows of the table name an entity that Section 2.4, "TOGAF
+# Enterprise Metamodel Entities", does not list. "Business
+# Service Quality" is read as Service Quality, and "Service" as
+# Business Service, Application Service and Technology Service.
+#
+# Two entities that the table does not relate have no
+# relationship in this namespace. A model relates them with a
+# relationship of the Linked.Archi core ontology:
+# arch:associatedWith, arch:dependsOn, arch:hasPart or
+# arch:refines.
+#
 # Each relationship has three declarations, in this order: the
 # predicate that states it between two elements (:supports), the
-# relationship class named after the predicate (:Supports), and the
-# qualified property that leads from the source element to a
-# relationship resource (:qualifiedSupports). A model always states
-# the predicate, and a relationship resource beside it where the
-# relationship is drawn or has properties of its own:
+# relationship class named after the predicate (:Supports), and
+# the qualified property that leads from the source element to a
+# relationship resource (:qualifiedSupports). A model always
+# states the predicate, and a relationship resource beside it
+# where the relationship is drawn or has properties of its own:
 #
 #   ex:a togaf:supports ex:b .
 #   ex:a togaf:qualifiedSupports ex:rel-1 .
@@ -461,162 +513,142 @@ an overall result for a customer, stakeholder, or end-user.'''@en ;
 #       arch:target ex:b ;
 #       rdf:reifies <<( ex:a togaf:supports ex:b )>> .
 #
-# A relationship class's typical ends are its predicate's
-# (arch:domainIncludes, arch:rangeIncludes).
-#
-# The predicates model the relationships of the TOGAF Enterprise
-# Metamodel. TOGAF 10, the 10th Edition of the TOGAF Standard,
-# defines that metamodel in Chapter 2 of Architecture Content. The
-# header of this ontology names that chapter as its source
-# (dcterms:source):
-#
-#   https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html
-#
 # The relationship classes and the qualified properties are not
-# further relationships of the metamodel. Each is derived from its
-# predicate, because the relationship pattern of the Linked.Archi
-# core ontology asks for these two declarations as well.
+# further relationships of the metamodel. Each is derived from
+# its predicate, because the relationship pattern of the
+# Linked.Archi core ontology asks for these two declarations as
+# well.
+#
+# The relationships are in the alphabetical order of their
+# predicates.
 #################################################################
 
-:supports
+:addresses
     a                   owl:ObjectProperty ;
-    skos:prefLabel      "supports"@en ;
-    skos:definition     '''Indicates that one element provides support for another.'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
+    skos:prefLabel      "addresses"@en ;
+    skos:definition     '''The relationship "Addresses" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Goal ;
+    arch:rangeIncludes  :Driver ;
 .
 
-:Supports
+:Addresses
     a                    owl:Class ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :supports ;
-    skos:prefLabel       "Supports"@en ;
-    skos:definition      '''Indicates that one element provides support for another.'''@en ;
+    arch:unqualifiedForm :addresses ;
+    skos:prefLabel       "Addresses"@en ;
+    skos:definition      '''The relationship "Addresses" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
-:qualifiedSupports
+:qualifiedAddresses
     a                    owl:ObjectProperty ;
-    rdfs:range           :Supports ;
-    arch:unqualifiedForm :supports ;
-    arch:domainIncludes  arch:Element ;
-    skos:prefLabel       "qualified supports"@en ;
-    skos:definition      '''Links the source of a Supports relationship to its relationship resource.'''@en ;
+    rdfs:range           :Addresses ;
+    arch:unqualifiedForm :addresses ;
+    arch:domainIncludes  :Goal ;
+    skos:prefLabel       "qualified addresses"@en ;
+    skos:definition      '''Links the source of an Addresses relationship to its relationship resource.'''@en ;
 .
 
-:realizes
+:appliesTo
     a                   owl:ObjectProperty ;
-    skos:prefLabel      "realizes"@en ;
-    skos:definition     '''Indicates that a physical component realizes a logical element.'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
+    skos:prefLabel      "applies to"@en ;
+    skos:definition     '''The relationship "Applies to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    skos:editorialNote  '''One row of the table of the metamodel names the target "Service". This ontology
+reads it as Business Service, Application Service and Technology Service.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ServiceQuality ;
+    arch:rangeIncludes  :ApplicationService, :BusinessService, :Contract, :TechnologyService ;
 .
 
-:Realizes
+:AppliesTo
     a                    owl:Class ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :realizes ;
-    skos:prefLabel       "Realizes"@en ;
-    skos:definition      '''Indicates that a physical component realizes a logical element.'''@en ;
+    arch:unqualifiedForm :appliesTo ;
+    skos:prefLabel       "Applies To"@en ;
+    skos:definition      '''The relationship "Applies to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
-:qualifiedRealizes
+:qualifiedAppliesTo
     a                    owl:ObjectProperty ;
-    rdfs:range           :Realizes ;
-    arch:unqualifiedForm :realizes ;
-    arch:domainIncludes  arch:Element ;
-    skos:prefLabel       "qualified realizes"@en ;
-    skos:definition      '''Links the source of a Realizes relationship to its relationship resource.'''@en ;
+    rdfs:range           :AppliesTo ;
+    arch:unqualifiedForm :appliesTo ;
+    arch:domainIncludes  :ServiceQuality ;
+    skos:prefLabel       "qualified applies to"@en ;
+    skos:definition      '''Links the source of an Applies To relationship to its relationship resource.'''@en ;
 .
 
-:governs
+:automatesSomeOrAllOf
     a                   owl:ObjectProperty ;
-    skos:prefLabel      "governs"@en ;
-    skos:definition     '''Indicates that a principle, constraint, or requirement governs an
-architecture element.'''@en ;
-    arch:domainIncludes :MotivationElement ;
-    arch:rangeIncludes  arch:Element ;
+    skos:prefLabel      "automates some or all of"@en ;
+    skos:definition     '''The relationship "Automates some or all of" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ApplicationService ;
+    arch:rangeIncludes  :BusinessService ;
 .
 
-:Governs
+:AutomatesSomeOrAllOf
     a                    owl:Class ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :governs ;
-    skos:prefLabel       "Governs"@en ;
-    skos:definition      '''Indicates that a principle, constraint, or requirement governs an
-architecture element.'''@en ;
+    arch:unqualifiedForm :automatesSomeOrAllOf ;
+    skos:prefLabel       "Automates Some Or All Of"@en ;
+    skos:definition      '''The relationship "Automates some or all of" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
-:qualifiedGoverns
+:qualifiedAutomatesSomeOrAllOf
     a                    owl:ObjectProperty ;
-    rdfs:range           :Governs ;
-    arch:unqualifiedForm :governs ;
-    arch:domainIncludes  :MotivationElement ;
-    skos:prefLabel       "qualified governs"@en ;
-    skos:definition      '''Links the source of a Governs relationship to its relationship resource.'''@en ;
+    rdfs:range           :AutomatesSomeOrAllOf ;
+    arch:unqualifiedForm :automatesSomeOrAllOf ;
+    arch:domainIncludes  :ApplicationService ;
+    skos:prefLabel       "qualified automates some or all of"@en ;
+    skos:definition      '''Links the source of an Automates Some Or All Of relationship to its relationship resource.'''@en ;
 .
 
-:usedBy
+:belongsTo
     a                   owl:ObjectProperty ;
-    rdfs:subPropertyOf  arch:dependencyOf ;
-    skos:prefLabel      "used by"@en ;
-    skos:definition     '''Indicates that an element is used by another element.'''@en ;
-    skos:scopeNote      '''What an element is used by depends on it: a subproperty of the core's arch:dependencyOf
-(core 0.7.0, DD-44).'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
+    skos:prefLabel      "belongs to"@en ;
+    skos:definition     '''The relationship "Belongs to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor ;
+    arch:rangeIncludes  :OrganizationUnit ;
 .
 
-:UsedBy
+:BelongsTo
     a                    owl:Class ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :usedBy ;
-    skos:prefLabel       "Used By"@en ;
-    skos:definition      '''Indicates that an element is used by another element.'''@en ;
+    arch:unqualifiedForm :belongsTo ;
+    skos:prefLabel       "Belongs To"@en ;
+    skos:definition      '''The relationship "Belongs to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
-:qualifiedUsedBy
+:qualifiedBelongsTo
     a                    owl:ObjectProperty ;
-    rdfs:range           :UsedBy ;
-    arch:unqualifiedForm :usedBy ;
-    arch:domainIncludes  arch:Element ;
-    skos:prefLabel       "qualified used by"@en ;
-    skos:definition      '''Links the source of a Used By relationship to its relationship resource.'''@en ;
-.
-
-:accesses
-    a                   owl:ObjectProperty ;
-    skos:prefLabel      "accesses"@en ;
-    skos:definition     '''Indicates that a process, function, or service accesses a data entity
-or data component.'''@en ;
-    arch:domainIncludes :BusinessArchitectureElement ;
-    arch:rangeIncludes  :DataArchitectureElement ;
-.
-
-:Accesses
-    a                    owl:Class ;
-    rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :accesses ;
-    skos:prefLabel       "Accesses"@en ;
-    skos:definition      '''Indicates that a process, function, or service accesses a data entity
-or data component.'''@en ;
-.
-
-:qualifiedAccesses
-    a                    owl:ObjectProperty ;
-    rdfs:range           :Accesses ;
-    arch:unqualifiedForm :accesses ;
-    arch:domainIncludes  :BusinessArchitectureElement ;
-    skos:prefLabel       "qualified accesses"@en ;
-    skos:definition      '''Links the source of an Accesses relationship to its relationship resource.'''@en ;
+    rdfs:range           :BelongsTo ;
+    arch:unqualifiedForm :belongsTo ;
+    arch:domainIncludes  :Actor ;
+    skos:prefLabel       "qualified belongs to"@en ;
+    skos:definition      '''Links the source of a Belongs To relationship to its relationship resource.'''@en ;
 .
 
 :communicatesWith
     a                   owl:ObjectProperty ;
     skos:prefLabel      "communicates with"@en ;
-    skos:definition     '''Indicates a communication or data exchange relationship between two
-elements.'''@en ;
-    arch:domainIncludes :ApplicationArchitectureElement ;
-    arch:rangeIncludes  :ApplicationArchitectureElement ;
+    skos:definition     '''The relationship "Communicates with" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Function, :LogicalApplicationComponent, :PhysicalApplicationComponent ;
+    arch:rangeIncludes  :Function, :LogicalApplicationComponent, :PhysicalApplicationComponent ;
 .
 
 :CommunicatesWith
@@ -624,108 +656,57 @@ elements.'''@en ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
     arch:unqualifiedForm :communicatesWith ;
     skos:prefLabel       "Communicates With"@en ;
-    skos:definition      '''Indicates a communication or data exchange relationship between two
-elements.'''@en ;
+    skos:definition      '''The relationship "Communicates with" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
 :qualifiedCommunicatesWith
     a                    owl:ObjectProperty ;
     rdfs:range           :CommunicatesWith ;
     arch:unqualifiedForm :communicatesWith ;
-    arch:domainIncludes  :ApplicationArchitectureElement ;
+    arch:domainIncludes  :Function, :LogicalApplicationComponent, :PhysicalApplicationComponent ;
     skos:prefLabel       "qualified communicates with"@en ;
     skos:definition      '''Links the source of a Communicates With relationship to its relationship resource.'''@en ;
 .
 
-:decomposesInto
+:consumes
     a                   owl:ObjectProperty ;
-    skos:prefLabel      "decomposes into"@en ;
-    skos:definition     '''Indicates that an element is decomposed into finer-grained elements
-of the same or related type.'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
+    skos:prefLabel      "consumes"@en ;
+    skos:definition     '''The relationship "Consumes" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor, :BusinessService ;
+    arch:rangeIncludes  :BusinessService ;
 .
 
-:DecomposesInto
+:Consumes
     a                    owl:Class ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :decomposesInto ;
-    skos:prefLabel       "Decomposes Into"@en ;
-    skos:definition      '''Indicates that an element is decomposed into finer-grained elements
-of the same or related type.'''@en ;
+    arch:unqualifiedForm :consumes ;
+    skos:prefLabel       "Consumes"@en ;
+    skos:definition      '''The relationship "Consumes" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
-:qualifiedDecomposesInto
+:qualifiedConsumes
     a                    owl:ObjectProperty ;
-    rdfs:range           :DecomposesInto ;
-    arch:unqualifiedForm :decomposesInto ;
-    arch:domainIncludes  arch:Element ;
-    skos:prefLabel       "qualified decomposes into"@en ;
-    skos:definition      '''Links the source of a Decomposes Into relationship to its relationship resource.'''@en ;
-.
-
-:dependsOn
-    a                   owl:ObjectProperty ;
-    rdfs:subPropertyOf  arch:dependsOn ;
-    skos:prefLabel      "depends on"@en ;
-    skos:definition     '''Indicates that one element depends on another for its correct
-functioning or delivery.'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
-.
-
-:DependsOn
-    a                    owl:Class ;
-    rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :dependsOn ;
-    skos:prefLabel       "Depends On"@en ;
-    skos:definition      '''Indicates that one element depends on another for its correct
-functioning or delivery.'''@en ;
-.
-
-:qualifiedDependsOn
-    a                    owl:ObjectProperty ;
-    rdfs:range           :DependsOn ;
-    arch:unqualifiedForm :dependsOn ;
-    arch:domainIncludes  arch:Element ;
-    skos:prefLabel       "qualified depends on"@en ;
-    skos:definition      '''Links the source of a Depends On relationship to its relationship resource.'''@en ;
-.
-
-:tracks
-    a                   owl:ObjectProperty ;
-    skos:prefLabel      "tracks"@en ;
-    skos:definition     '''Indicates that a measure or objective tracks the progress or
-achievement of a goal or capability.'''@en ;
-    arch:domainIncludes :MotivationElement ;
-    arch:rangeIncludes  arch:Element ;
-.
-
-:Tracks
-    a                    owl:Class ;
-    rdfs:subClassOf      arch:QualifiedRelationship ;
-    arch:unqualifiedForm :tracks ;
-    skos:prefLabel       "Tracks"@en ;
-    skos:definition      '''Indicates that a measure or objective tracks the progress or
-achievement of a goal or capability.'''@en ;
-.
-
-:qualifiedTracks
-    a                    owl:ObjectProperty ;
-    rdfs:range           :Tracks ;
-    arch:unqualifiedForm :tracks ;
-    arch:domainIncludes  :MotivationElement ;
-    skos:prefLabel       "qualified tracks"@en ;
-    skos:definition      '''Links the source of a Tracks relationship to its relationship resource.'''@en ;
+    rdfs:range           :Consumes ;
+    arch:unqualifiedForm :consumes ;
+    arch:domainIncludes  :Actor, :BusinessService ;
+    skos:prefLabel       "qualified consumes"@en ;
+    skos:definition      '''Links the source of a Consumes relationship to its relationship resource.'''@en ;
 .
 
 :contains
     a                   owl:ObjectProperty ;
     skos:prefLabel      "contains"@en ;
-    skos:definition     '''Indicates a containment relationship where one element wholly contains
-another.'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
+    skos:definition     '''The relationship "Contains" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :OrganizationUnit ;
+    arch:rangeIncludes  :Actor ;
 .
 
 :Contains
@@ -733,26 +714,1006 @@ another.'''@en ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
     arch:unqualifiedForm :contains ;
     skos:prefLabel       "Contains"@en ;
-    skos:definition      '''Indicates a containment relationship where one element wholly contains
-another.'''@en ;
+    skos:definition      '''The relationship "Contains" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
 :qualifiedContains
     a                    owl:ObjectProperty ;
     rdfs:range           :Contains ;
     arch:unqualifiedForm :contains ;
-    arch:domainIncludes  arch:Element ;
+    arch:domainIncludes  :OrganizationUnit ;
     skos:prefLabel       "qualified contains"@en ;
     skos:definition      '''Links the source of a Contains relationship to its relationship resource.'''@en ;
+.
+
+:creates
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "creates"@en ;
+    skos:definition     '''The relationship "Creates" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Driver ;
+    arch:rangeIncludes  :Goal ;
+.
+
+:Creates
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :creates ;
+    skos:prefLabel       "Creates"@en ;
+    skos:definition      '''The relationship "Creates" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedCreates
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Creates ;
+    arch:unqualifiedForm :creates ;
+    arch:domainIncludes  :Driver ;
+    skos:prefLabel       "qualified creates"@en ;
+    skos:definition      '''Links the source of a Creates relationship to its relationship resource.'''@en ;
+.
+
+:decomposes
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "decomposes"@en ;
+    skos:definition     '''The relationship "Decomposes" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor, :BusinessService, :DataEntity, :Driver, :Function, :Goal,
+                        :LogicalApplicationComponent, :LogicalTechnologyComponent, :Measure,
+                        :Objective, :OrganizationUnit, :PhysicalApplicationComponent,
+                        :PhysicalDataComponent, :PhysicalTechnologyComponent, :Process, :Role ;
+    arch:rangeIncludes  :Actor, :BusinessService, :DataEntity, :Driver, :Function, :Goal,
+                        :LogicalApplicationComponent, :LogicalTechnologyComponent, :Measure,
+                        :Objective, :OrganizationUnit, :PhysicalApplicationComponent,
+                        :PhysicalDataComponent, :PhysicalTechnologyComponent, :Process, :Role ;
+.
+
+:Decomposes
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :decomposes ;
+    skos:prefLabel       "Decomposes"@en ;
+    skos:definition      '''The relationship "Decomposes" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedDecomposes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Decomposes ;
+    arch:unqualifiedForm :decomposes ;
+    arch:domainIncludes  :Actor, :BusinessService, :DataEntity, :Driver, :Function, :Goal,
+                         :LogicalApplicationComponent, :LogicalTechnologyComponent, :Measure,
+                         :Objective, :OrganizationUnit, :PhysicalApplicationComponent,
+                         :PhysicalDataComponent, :PhysicalTechnologyComponent, :Process, :Role ;
+    skos:prefLabel       "qualified decomposes"@en ;
+    skos:definition      '''Links the source of a Decomposes relationship to its relationship resource.'''@en ;
+.
+
+:delivers
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "delivers"@en ;
+    skos:definition     '''The relationship "Delivers" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Function, :OrganizationUnit, :Process, :WorkPackage ;
+    arch:rangeIncludes  :BusinessCapability, :Capability, :Product ;
+.
+
+:Delivers
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :delivers ;
+    skos:prefLabel       "Delivers"@en ;
+    skos:definition      '''The relationship "Delivers" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedDelivers
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Delivers ;
+    arch:unqualifiedForm :delivers ;
+    arch:domainIncludes  :Function, :OrganizationUnit, :Process, :WorkPackage ;
+    skos:prefLabel       "qualified delivers"@en ;
+    skos:definition      '''Links the source of a Delivers relationship to its relationship resource.'''@en ;
+.
+
+:enables
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "enables"@en ;
+    skos:definition     '''The relationship "Enables" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessCapability, :OrganizationUnit ;
+    arch:rangeIncludes  :Function, :ValueStream ;
+.
+
+:Enables
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :enables ;
+    skos:prefLabel       "Enables"@en ;
+    skos:definition      '''The relationship "Enables" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedEnables
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Enables ;
+    arch:unqualifiedForm :enables ;
+    arch:domainIncludes  :BusinessCapability, :OrganizationUnit ;
+    skos:prefLabel       "qualified enables"@en ;
+    skos:definition      '''Links the source of an Enables relationship to its relationship resource.'''@en ;
+.
+
+:encapsulates
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "encapsulates"@en ;
+    skos:definition     '''The relationship "Encapsulates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :LogicalDataComponent ;
+    arch:rangeIncludes  :DataEntity ;
+.
+
+:Encapsulates
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :encapsulates ;
+    skos:prefLabel       "Encapsulates"@en ;
+    skos:definition      '''The relationship "Encapsulates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedEncapsulates
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Encapsulates ;
+    arch:unqualifiedForm :encapsulates ;
+    arch:domainIncludes  :LogicalDataComponent ;
+    skos:prefLabel       "qualified encapsulates"@en ;
+    skos:definition      '''Links the source of an Encapsulates relationship to its relationship resource.'''@en ;
+.
+
+:ensuresCorrectOperationOf
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "ensures correct operation of"@en ;
+    skos:definition     '''The relationship "Ensures correct operation of" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Control ;
+    arch:rangeIncludes  :Process ;
+.
+
+:EnsuresCorrectOperationOf
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :ensuresCorrectOperationOf ;
+    skos:prefLabel       "Ensures Correct Operation Of"@en ;
+    skos:definition      '''The relationship "Ensures correct operation of" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedEnsuresCorrectOperationOf
+    a                    owl:ObjectProperty ;
+    rdfs:range           :EnsuresCorrectOperationOf ;
+    arch:unqualifiedForm :ensuresCorrectOperationOf ;
+    arch:domainIncludes  :Control ;
+    skos:prefLabel       "qualified ensures correct operation of"@en ;
+    skos:definition      '''Links the source of an Ensures Correct Operation Of relationship to its relationship resource.'''@en ;
+.
+
+:follows
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "follows"@en ;
+    skos:definition     '''The relationship "Precedes, follows" of the TOGAF Enterprise Metamodel, stated from
+the process that follows to the process that precedes.'''@en ;
+    skos:editorialNote  '''The table of the metamodel has "Precedes, follows" between one process and another.
+This ontology states each of the two words with a predicate of its own, :precedes and :follows.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process ;
+    arch:rangeIncludes  :Process ;
+.
+
+:Follows
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :follows ;
+    skos:prefLabel       "Follows"@en ;
+    skos:definition      '''The relationship "Precedes, follows" of the TOGAF Enterprise Metamodel, stated from
+the process that follows to the process that precedes.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedFollows
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Follows ;
+    arch:unqualifiedForm :follows ;
+    arch:domainIncludes  :Process ;
+    skos:prefLabel       "qualified follows"@en ;
+    skos:definition      '''Links the source of a Follows relationship to its relationship resource.'''@en ;
+.
+
+:generates
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "generates"@en ;
+    skos:definition     '''The relationship "Generates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor, :Process ;
+    arch:rangeIncludes  :Event ;
+.
+
+:Generates
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :generates ;
+    skos:prefLabel       "Generates"@en ;
+    skos:definition      '''The relationship "Generates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedGenerates
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Generates ;
+    arch:unqualifiedForm :generates ;
+    arch:domainIncludes  :Actor, :Process ;
+    skos:prefLabel       "qualified generates"@en ;
+    skos:definition      '''Links the source of a Generates relationship to its relationship resource.'''@en ;
+.
+
+:governsAndMeasures
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "governs, measures"@en ;
+    skos:definition     '''The relationship "Governs, measures" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    skos:editorialNote  '''The table of the metamodel has "Governs, measures". The local name follows the name
+of the opposite row, "Is governed and measured by".'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Contract ;
+    arch:rangeIncludes  :BusinessService ;
+.
+
+:GovernsAndMeasures
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :governsAndMeasures ;
+    skos:prefLabel       "Governs, Measures"@en ;
+    skos:definition      '''The relationship "Governs, measures" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedGovernsAndMeasures
+    a                    owl:ObjectProperty ;
+    rdfs:range           :GovernsAndMeasures ;
+    arch:unqualifiedForm :governsAndMeasures ;
+    arch:domainIncludes  :Contract ;
+    skos:prefLabel       "qualified governs, measures"@en ;
+    skos:definition      '''Links the source of a Governs, Measures relationship to its relationship resource.'''@en ;
+.
+
+:implements
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "implements"@en ;
+    skos:definition     '''The relationship "Implements" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :LogicalApplicationComponent ;
+    arch:rangeIncludes  :ApplicationService ;
+.
+
+:Implements
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :implements ;
+    skos:prefLabel       "Implements"@en ;
+    skos:definition      '''The relationship "Implements" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedImplements
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Implements ;
+    arch:unqualifiedForm :implements ;
+    arch:domainIncludes  :LogicalApplicationComponent ;
+    skos:prefLabel       "qualified implements"@en ;
+    skos:definition      '''Links the source of an Implements relationship to its relationship resource.'''@en ;
+.
+
+:influences
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "influences"@en ;
+    skos:definition     '''The relationship "Influences" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :CourseOfAction ;
+    arch:rangeIncludes  :BusinessCapability, :BusinessInformation, :Function, :OrganizationUnit,
+                        :Product, :ValueStream ;
+.
+
+:Influences
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :influences ;
+    skos:prefLabel       "Influences"@en ;
+    skos:definition      '''The relationship "Influences" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedInfluences
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Influences ;
+    arch:unqualifiedForm :influences ;
+    arch:domainIncludes  :CourseOfAction ;
+    skos:prefLabel       "qualified influences"@en ;
+    skos:definition      '''Links the source of an Influences relationship to its relationship resource.'''@en ;
+.
+
+:interactsWith
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "interacts with"@en ;
+    skos:definition     '''The relationship "Interacts with" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor ;
+    arch:rangeIncludes  :Function ;
+.
+
+:InteractsWith
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :interactsWith ;
+    skos:prefLabel       "Interacts With"@en ;
+    skos:definition      '''The relationship "Interacts with" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedInteractsWith
+    a                    owl:ObjectProperty ;
+    rdfs:range           :InteractsWith ;
+    arch:unqualifiedForm :interactsWith ;
+    arch:domainIncludes  :Actor ;
+    skos:prefLabel       "qualified interacts with"@en ;
+    skos:definition      '''Links the source of an Interacts With relationship to its relationship resource.'''@en ;
+.
+
+:involves
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "involves"@en ;
+    skos:definition     '''The relationship "Involves" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process, :ValueStream ;
+    arch:rangeIncludes  :Actor, :Role ;
+.
+
+:Involves
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :involves ;
+    skos:prefLabel       "Involves"@en ;
+    skos:definition      '''The relationship "Involves" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedInvolves
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Involves ;
+    arch:unqualifiedForm :involves ;
+    arch:domainIncludes  :Process, :ValueStream ;
+    skos:prefLabel       "qualified involves"@en ;
+    skos:definition      '''Links the source of an Involves relationship to its relationship resource.'''@en ;
+.
+
+:isAccessedAndUpdatedThrough
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is accessed and updated through"@en ;
+    skos:definition     '''The relationship "Is accessed and updated through" of the TOGAF Enterprise
+Metamodel, stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService, :DataEntity ;
+    arch:rangeIncludes  :BusinessService, :DataEntity ;
+.
+
+:IsAccessedAndUpdatedThrough
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isAccessedAndUpdatedThrough ;
+    skos:prefLabel       "Is Accessed And Updated Through"@en ;
+    skos:definition      '''The relationship "Is accessed and updated through" of the TOGAF Enterprise
+Metamodel, stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsAccessedAndUpdatedThrough
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsAccessedAndUpdatedThrough ;
+    arch:unqualifiedForm :isAccessedAndUpdatedThrough ;
+    arch:domainIncludes  :BusinessService, :DataEntity ;
+    skos:prefLabel       "qualified is accessed and updated through"@en ;
+    skos:definition      '''Links the source of an Is Accessed And Updated Through relationship to its relationship resource.'''@en ;
+.
+
+:isBoundedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is bounded by"@en ;
+    skos:definition     '''The relationship "Is bounded by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Function ;
+    arch:rangeIncludes  :BusinessService ;
+.
+
+:IsBoundedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isBoundedBy ;
+    skos:prefLabel       "Is Bounded By"@en ;
+    skos:definition      '''The relationship "Is bounded by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsBoundedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsBoundedBy ;
+    arch:unqualifiedForm :isBoundedBy ;
+    arch:domainIncludes  :Function ;
+    skos:prefLabel       "qualified is bounded by"@en ;
+    skos:definition      '''Links the source of an Is Bounded By relationship to its relationship resource.'''@en ;
+.
+
+:isDeliveredBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is delivered by"@en ;
+    skos:definition     '''The relationship "Is delivered by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessCapability, :Capability ;
+    arch:rangeIncludes  :Function, :WorkPackage ;
+.
+
+:IsDeliveredBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isDeliveredBy ;
+    skos:prefLabel       "Is Delivered By"@en ;
+    skos:definition      '''The relationship "Is delivered by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsDeliveredBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsDeliveredBy ;
+    arch:unqualifiedForm :isDeliveredBy ;
+    arch:domainIncludes  :BusinessCapability, :Capability ;
+    skos:prefLabel       "qualified is delivered by"@en ;
+    skos:definition      '''Links the source of an Is Delivered By relationship to its relationship resource.'''@en ;
+.
+
+:isDependentOn
+    a                   owl:ObjectProperty ;
+    rdfs:subPropertyOf  arch:dependsOn ;
+    skos:prefLabel      "is dependent on"@en ;
+    skos:definition     '''The relationship "Is dependent on" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    skos:scopeNote      '''An element depends on what it is dependent on: a subproperty of the core's
+arch:dependsOn (core 0.7.0, DD-44).'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :LogicalTechnologyComponent, :PhysicalTechnologyComponent ;
+    arch:rangeIncludes  :LogicalTechnologyComponent, :PhysicalTechnologyComponent ;
+.
+
+:IsDependentOn
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isDependentOn ;
+    skos:prefLabel       "Is Dependent On"@en ;
+    skos:definition      '''The relationship "Is dependent on" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsDependentOn
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsDependentOn ;
+    arch:unqualifiedForm :isDependentOn ;
+    arch:domainIncludes  :LogicalTechnologyComponent, :PhysicalTechnologyComponent ;
+    skos:prefLabel       "qualified is dependent on"@en ;
+    skos:definition      '''Links the source of an Is Dependent On relationship to its relationship resource.'''@en ;
+.
+
+:isDerivedFrom
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is derived from"@en ;
+    skos:definition     '''The relationship "Is derived from" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService ;
+    arch:rangeIncludes  :BusinessInformation ;
+.
+
+:IsDerivedFrom
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isDerivedFrom ;
+    skos:prefLabel       "Is Derived From"@en ;
+    skos:definition      '''The relationship "Is derived from" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsDerivedFrom
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsDerivedFrom ;
+    arch:unqualifiedForm :isDerivedFrom ;
+    arch:domainIncludes  :BusinessService ;
+    skos:prefLabel       "qualified is derived from"@en ;
+    skos:definition      '''Links the source of an Is Derived From relationship to its relationship resource.'''@en ;
+.
+
+:isEnabledBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is enabled by"@en ;
+    skos:definition     '''The relationship "Is enabled by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ValueStream ;
+    arch:rangeIncludes  :BusinessCapability ;
+.
+
+:IsEnabledBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isEnabledBy ;
+    skos:prefLabel       "Is Enabled By"@en ;
+    skos:definition      '''The relationship "Is enabled by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsEnabledBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsEnabledBy ;
+    arch:unqualifiedForm :isEnabledBy ;
+    arch:domainIncludes  :ValueStream ;
+    skos:prefLabel       "qualified is enabled by"@en ;
+    skos:definition      '''Links the source of an Is Enabled By relationship to its relationship resource.'''@en ;
+.
+
+:isGeneratedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is generated by"@en ;
+    skos:definition     '''The relationship "Is generated by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Event ;
+    arch:rangeIncludes  :Actor, :Process ;
+.
+
+:IsGeneratedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isGeneratedBy ;
+    skos:prefLabel       "Is Generated By"@en ;
+    skos:definition      '''The relationship "Is generated by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsGeneratedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsGeneratedBy ;
+    arch:unqualifiedForm :isGeneratedBy ;
+    arch:domainIncludes  :Event ;
+    skos:prefLabel       "qualified is generated by"@en ;
+    skos:definition      '''Links the source of an Is Generated By relationship to its relationship resource.'''@en ;
+.
+
+:isGovernedAndMeasuredBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is governed and measured by"@en ;
+    skos:definition     '''The relationship "Is governed and measured by" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService ;
+    arch:rangeIncludes  :Contract ;
+.
+
+:IsGovernedAndMeasuredBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isGovernedAndMeasuredBy ;
+    skos:prefLabel       "Is Governed And Measured By"@en ;
+    skos:definition      '''The relationship "Is governed and measured by" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsGovernedAndMeasuredBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsGovernedAndMeasuredBy ;
+    arch:unqualifiedForm :isGovernedAndMeasuredBy ;
+    arch:domainIncludes  :BusinessService ;
+    skos:prefLabel       "qualified is governed and measured by"@en ;
+    skos:definition      '''Links the source of an Is Governed And Measured By relationship to its relationship resource.'''@en ;
+.
+
+:isGuidedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is guided by"@en ;
+    skos:definition     '''The relationship "Is guided by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process ;
+    arch:rangeIncludes  :Control ;
+.
+
+:IsGuidedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isGuidedBy ;
+    skos:prefLabel       "Is Guided By"@en ;
+    skos:definition      '''The relationship "Is guided by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsGuidedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsGuidedBy ;
+    arch:unqualifiedForm :isGuidedBy ;
+    arch:domainIncludes  :Process ;
+    skos:prefLabel       "qualified is guided by"@en ;
+    skos:definition      '''Links the source of an Is Guided By relationship to its relationship resource.'''@en ;
+.
+
+:isImplementedOn
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is implemented on"@en ;
+    skos:definition     '''The relationship "Is implemented on" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService ;
+    arch:rangeIncludes  :LogicalTechnologyComponent ;
+.
+
+:IsImplementedOn
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isImplementedOn ;
+    skos:prefLabel       "Is Implemented On"@en ;
+    skos:definition      '''The relationship "Is implemented on" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsImplementedOn
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsImplementedOn ;
+    arch:unqualifiedForm :isImplementedOn ;
+    arch:domainIncludes  :BusinessService ;
+    skos:prefLabel       "qualified is implemented on"@en ;
+    skos:definition      '''Links the source of an Is Implemented On relationship to its relationship resource.'''@en ;
+.
+
+:isInfluencedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is influenced by"@en ;
+    skos:definition     '''The relationship "Is influenced by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessCapability, :BusinessInformation, :Function, :ValueStream ;
+    arch:rangeIncludes  :CourseOfAction ;
+.
+
+:IsInfluencedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isInfluencedBy ;
+    skos:prefLabel       "Is Influenced By"@en ;
+    skos:definition      '''The relationship "Is influenced by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsInfluencedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsInfluencedBy ;
+    arch:unqualifiedForm :isInfluencedBy ;
+    arch:domainIncludes  :BusinessCapability, :BusinessInformation, :Function, :ValueStream ;
+    skos:prefLabel       "qualified is influenced by"@en ;
+    skos:definition      '''Links the source of an Is Influenced By relationship to its relationship resource.'''@en ;
+.
+
+:isMadeSpecific
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is made specific"@en ;
+    skos:definition     '''The relationship "Is made specific" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Goal ;
+    arch:rangeIncludes  :Objective ;
+.
+
+:IsMadeSpecific
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isMadeSpecific ;
+    skos:prefLabel       "Is Made Specific"@en ;
+    skos:definition      '''The relationship "Is made specific" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsMadeSpecific
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsMadeSpecific ;
+    arch:unqualifiedForm :isMadeSpecific ;
+    arch:domainIncludes  :Goal ;
+    skos:prefLabel       "qualified is made specific"@en ;
+    skos:definition      '''Links the source of an Is Made Specific relationship to its relationship resource.'''@en ;
+.
+
+:isMotivatedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is motivated by"@en ;
+    skos:definition     '''The relationship "Is motivated by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :OrganizationUnit ;
+    arch:rangeIncludes  :Driver ;
+.
+
+:IsMotivatedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isMotivatedBy ;
+    skos:prefLabel       "Is Motivated By"@en ;
+    skos:definition      '''The relationship "Is motivated by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsMotivatedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsMotivatedBy ;
+    arch:unqualifiedForm :isMotivatedBy ;
+    arch:domainIncludes  :OrganizationUnit ;
+    skos:prefLabel       "qualified is motivated by"@en ;
+    skos:definition      '''Links the source of an Is Motivated By relationship to its relationship resource.'''@en ;
+.
+
+:isOperationalizedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is operationalized by"@en ;
+    skos:definition     '''The relationship "Is operationalized by" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessCapability, :ValueStream ;
+    arch:rangeIncludes  :Process ;
+.
+
+:IsOperationalizedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isOperationalizedBy ;
+    skos:prefLabel       "Is Operationalized By"@en ;
+    skos:definition      '''The relationship "Is operationalized by" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsOperationalizedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsOperationalizedBy ;
+    arch:unqualifiedForm :isOperationalizedBy ;
+    arch:domainIncludes  :BusinessCapability, :ValueStream ;
+    skos:prefLabel       "qualified is operationalized by"@en ;
+    skos:definition      '''Links the source of an Is Operationalized By relationship to its relationship resource.'''@en ;
+.
+
+:isOwnedAndGovernedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is owned and governed by"@en ;
+    skos:definition     '''The relationship "Is owned and governed by" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService ;
+    arch:rangeIncludes  :OrganizationUnit ;
+.
+
+:IsOwnedAndGovernedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isOwnedAndGovernedBy ;
+    skos:prefLabel       "Is Owned And Governed By"@en ;
+    skos:definition      '''The relationship "Is owned and governed by" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsOwnedAndGovernedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsOwnedAndGovernedBy ;
+    arch:unqualifiedForm :isOwnedAndGovernedBy ;
+    arch:domainIncludes  :BusinessService ;
+    skos:prefLabel       "qualified is owned and governed by"@en ;
+    skos:definition      '''Links the source of an Is Owned And Governed By relationship to its relationship resource.'''@en ;
+.
+
+:isOwnedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is owned by"@en ;
+    skos:definition     '''The relationship "Is owned by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Function ;
+    arch:rangeIncludes  :OrganizationUnit ;
+.
+
+:IsOwnedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isOwnedBy ;
+    skos:prefLabel       "Is Owned By"@en ;
+    skos:definition      '''The relationship "Is owned by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsOwnedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsOwnedBy ;
+    arch:unqualifiedForm :isOwnedBy ;
+    arch:domainIncludes  :Function ;
+    skos:prefLabel       "qualified is owned by"@en ;
+    skos:definition      '''Links the source of an Is Owned By relationship to its relationship resource.'''@en ;
+.
+
+:isPerformedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is performed by"@en ;
+    skos:definition     '''The relationship "Is performed by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process, :Role ;
+    arch:rangeIncludes  :Actor, :Role ;
+.
+
+:IsPerformedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isPerformedBy ;
+    skos:prefLabel       "Is Performed By"@en ;
+    skos:definition      '''The relationship "Is performed by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsPerformedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsPerformedBy ;
+    arch:unqualifiedForm :isPerformedBy ;
+    arch:domainIncludes  :Process, :Role ;
+    skos:prefLabel       "qualified is performed by"@en ;
+    skos:definition      '''Links the source of an Is Performed By relationship to its relationship resource.'''@en ;
+.
+
+:isProducedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is produced by"@en ;
+    skos:definition     '''The relationship "Is produced by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process, :Product ;
+    arch:rangeIncludes  :Actor, :CourseOfAction, :OrganizationUnit, :Process ;
+.
+
+:IsProducedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isProducedBy ;
+    skos:prefLabel       "Is Produced By"@en ;
+    skos:definition      '''The relationship "Is produced by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsProducedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsProducedBy ;
+    arch:unqualifiedForm :isProducedBy ;
+    arch:domainIncludes  :Process, :Product ;
+    skos:prefLabel       "qualified is produced by"@en ;
+    skos:definition      '''Links the source of an Is Produced By relationship to its relationship resource.'''@en ;
+.
+
+:isProvidedTo
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is provided to"@en ;
+    skos:definition     '''The relationship "Is provided to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService ;
+    arch:rangeIncludes  :Actor ;
+.
+
+:IsProvidedTo
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isProvidedTo ;
+    skos:prefLabel       "Is Provided To"@en ;
+    skos:definition      '''The relationship "Is provided to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsProvidedTo
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsProvidedTo ;
+    arch:unqualifiedForm :isProvidedTo ;
+    arch:domainIncludes  :BusinessService ;
+    skos:prefLabel       "qualified is provided to"@en ;
+    skos:definition      '''Links the source of an Is Provided To relationship to its relationship resource.'''@en ;
+.
+
+:isRealizedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is realized by"@en ;
+    skos:definition     '''The relationship "Is realized by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessInformation, :BusinessService, :Goal, :LogicalApplicationComponent,
+                        :LogicalDataComponent, :LogicalTechnologyComponent, :Process ;
+    arch:rangeIncludes  :CourseOfAction, :DataEntity, :Function, :PhysicalApplicationComponent,
+                        :PhysicalDataComponent, :PhysicalTechnologyComponent, :Process ;
+.
+
+:IsRealizedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isRealizedBy ;
+    skos:prefLabel       "Is Realized By"@en ;
+    skos:definition      '''The relationship "Is realized by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsRealizedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsRealizedBy ;
+    arch:unqualifiedForm :isRealizedBy ;
+    arch:domainIncludes  :BusinessInformation, :BusinessService, :Goal,
+                         :LogicalApplicationComponent, :LogicalDataComponent,
+                         :LogicalTechnologyComponent, :Process ;
+    skos:prefLabel       "qualified is realized by"@en ;
+    skos:definition      '''Links the source of an Is Realized By relationship to its relationship resource.'''@en ;
 .
 
 :isRealizedThrough
     a                   owl:ObjectProperty ;
     skos:prefLabel      "is realized through"@en ;
-    skos:definition     '''Indicates that an abstract or logical element is realized through a
-physical or implementation element.'''@en ;
-    arch:domainIncludes arch:Element ;
-    arch:rangeIncludes  arch:Element ;
+    skos:definition     '''The relationship "Is realized through" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ApplicationService ;
+    arch:rangeIncludes  :LogicalApplicationComponent ;
 .
 
 :IsRealizedThrough
@@ -760,15 +1721,919 @@ physical or implementation element.'''@en ;
     rdfs:subClassOf      arch:QualifiedRelationship ;
     arch:unqualifiedForm :isRealizedThrough ;
     skos:prefLabel       "Is Realized Through"@en ;
-    skos:definition      '''Indicates that an abstract or logical element is realized through a
-physical or implementation element.'''@en ;
+    skos:definition      '''The relationship "Is realized through" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
 .
 
 :qualifiedIsRealizedThrough
     a                    owl:ObjectProperty ;
     rdfs:range           :IsRealizedThrough ;
     arch:unqualifiedForm :isRealizedThrough ;
-    arch:domainIncludes  arch:Element ;
+    arch:domainIncludes  :ApplicationService ;
     skos:prefLabel       "qualified is realized through"@en ;
     skos:definition      '''Links the source of an Is Realized Through relationship to its relationship resource.'''@en ;
+.
+
+:isResolvedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is resolved by"@en ;
+    skos:definition     '''The relationship "Is resolved by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Event ;
+    arch:rangeIncludes  :Actor, :BusinessService, :Process ;
+.
+
+:IsResolvedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isResolvedBy ;
+    skos:prefLabel       "Is Resolved By"@en ;
+    skos:definition      '''The relationship "Is resolved by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsResolvedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsResolvedBy ;
+    arch:unqualifiedForm :isResolvedBy ;
+    arch:domainIncludes  :Event ;
+    skos:prefLabel       "qualified is resolved by"@en ;
+    skos:definition      '''Links the source of an Is Resolved By relationship to its relationship resource.'''@en ;
+.
+
+:isServedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is served by"@en ;
+    skos:definition     '''The relationship "Is served by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ApplicationService, :LogicalApplicationComponent,
+                        :PhysicalApplicationComponent ;
+    arch:rangeIncludes  :LogicalTechnologyComponent, :PhysicalTechnologyComponent,
+                        :TechnologyService ;
+.
+
+:IsServedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isServedBy ;
+    skos:prefLabel       "Is Served By"@en ;
+    skos:definition      '''The relationship "Is served by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsServedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsServedBy ;
+    arch:unqualifiedForm :isServedBy ;
+    arch:domainIncludes  :ApplicationService, :LogicalApplicationComponent,
+                         :PhysicalApplicationComponent ;
+    skos:prefLabel       "qualified is served by"@en ;
+    skos:definition      '''Links the source of an Is Served By relationship to its relationship resource.'''@en ;
+.
+
+:isSuppliedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is supplied by"@en ;
+    skos:definition     '''The relationship "Is supplied by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :TechnologyService ;
+    arch:rangeIncludes  :LogicalTechnologyComponent ;
+.
+
+:IsSuppliedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isSuppliedBy ;
+    skos:prefLabel       "Is Supplied By"@en ;
+    skos:definition      '''The relationship "Is supplied by" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsSuppliedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsSuppliedBy ;
+    arch:unqualifiedForm :isSuppliedBy ;
+    arch:domainIncludes  :TechnologyService ;
+    skos:prefLabel       "qualified is supplied by"@en ;
+    skos:definition      '''Links the source of an Is Supplied By relationship to its relationship resource.'''@en ;
+.
+
+:isSuppliedOrConsumedBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is supplied or consumed by"@en ;
+    skos:definition     '''The relationship "Is supplied or consumed by" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :DataEntity ;
+    arch:rangeIncludes  :Actor ;
+.
+
+:IsSuppliedOrConsumedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isSuppliedOrConsumedBy ;
+    skos:prefLabel       "Is Supplied Or Consumed By"@en ;
+    skos:definition      '''The relationship "Is supplied or consumed by" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsSuppliedOrConsumedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsSuppliedOrConsumedBy ;
+    arch:unqualifiedForm :isSuppliedOrConsumedBy ;
+    arch:domainIncludes  :DataEntity ;
+    skos:prefLabel       "qualified is supplied or consumed by"@en ;
+    skos:definition      '''Links the source of an Is Supplied Or Consumed By relationship to its relationship resource.'''@en ;
+.
+
+:isTrackedAgainst
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is tracked against"@en ;
+    skos:definition     '''The relationship "Is tracked against" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Objective ;
+    arch:rangeIncludes  :Measure ;
+.
+
+:IsTrackedAgainst
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isTrackedAgainst ;
+    skos:prefLabel       "Is Tracked Against"@en ;
+    skos:definition      '''The relationship "Is tracked against" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsTrackedAgainst
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsTrackedAgainst ;
+    arch:unqualifiedForm :isTrackedAgainst ;
+    arch:domainIncludes  :Objective ;
+    skos:prefLabel       "qualified is tracked against"@en ;
+    skos:definition      '''Links the source of an Is Tracked Against relationship to its relationship resource.'''@en ;
+.
+
+:isTriggeredBy
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "is triggered by"@en ;
+    skos:definition     '''The relationship "Is triggered by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ValueStream ;
+    arch:rangeIncludes  :Actor ;
+.
+
+:IsTriggeredBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :isTriggeredBy ;
+    skos:prefLabel       "Is Triggered By"@en ;
+    skos:definition      '''The relationship "Is triggered by" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedIsTriggeredBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :IsTriggeredBy ;
+    arch:unqualifiedForm :isTriggeredBy ;
+    arch:domainIncludes  :ValueStream ;
+    skos:prefLabel       "qualified is triggered by"@en ;
+    skos:definition      '''Links the source of an Is Triggered By relationship to its relationship resource.'''@en ;
+.
+
+:meets
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "meets"@en ;
+    skos:definition     '''The relationship "Meets" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    skos:editorialNote  '''One row of the table of the metamodel names the target "Business Service Quality".
+This ontology reads it as Service Quality.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService, :Contract ;
+    arch:rangeIncludes  :ServiceQuality ;
+.
+
+:Meets
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :meets ;
+    skos:prefLabel       "Meets"@en ;
+    skos:definition      '''The relationship "Meets" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedMeets
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Meets ;
+    arch:unqualifiedForm :meets ;
+    arch:domainIncludes  :BusinessService, :Contract ;
+    skos:prefLabel       "qualified meets"@en ;
+    skos:definition      '''Links the source of a Meets relationship to its relationship resource.'''@en ;
+.
+
+:motivates
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "motivates"@en ;
+    skos:definition     '''The relationship "Motivates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Driver ;
+    arch:rangeIncludes  :OrganizationUnit ;
+.
+
+:Motivates
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :motivates ;
+    skos:prefLabel       "Motivates"@en ;
+    skos:definition      '''The relationship "Motivates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedMotivates
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Motivates ;
+    arch:unqualifiedForm :motivates ;
+    arch:domainIncludes  :Driver ;
+    skos:prefLabel       "qualified motivates"@en ;
+    skos:definition      '''Links the source of a Motivates relationship to its relationship resource.'''@en ;
+.
+
+:operationalizes
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "operationalizes"@en ;
+    skos:definition     '''The relationship "Operationalizes" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process ;
+    arch:rangeIncludes  :BusinessCapability, :ValueStream ;
+.
+
+:Operationalizes
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :operationalizes ;
+    skos:prefLabel       "Operationalizes"@en ;
+    skos:definition      '''The relationship "Operationalizes" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedOperationalizes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Operationalizes ;
+    arch:unqualifiedForm :operationalizes ;
+    arch:domainIncludes  :Process ;
+    skos:prefLabel       "qualified operationalizes"@en ;
+    skos:definition      '''Links the source of an Operationalizes relationship to its relationship resource.'''@en ;
+.
+
+:orchestrates
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "orchestrates"@en ;
+    skos:definition     '''The relationship "Orchestrates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Function, :Process ;
+    arch:rangeIncludes  :BusinessService, :Process ;
+.
+
+:Orchestrates
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :orchestrates ;
+    skos:prefLabel       "Orchestrates"@en ;
+    skos:definition      '''The relationship "Orchestrates" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedOrchestrates
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Orchestrates ;
+    arch:unqualifiedForm :orchestrates ;
+    arch:domainIncludes  :Function, :Process ;
+    skos:prefLabel       "qualified orchestrates"@en ;
+    skos:definition      '''Links the source of an Orchestrates relationship to its relationship resource.'''@en ;
+.
+
+:ownsAndGoverns
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "owns and governs"@en ;
+    skos:definition     '''The relationship "Owns and governs" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :OrganizationUnit ;
+    arch:rangeIncludes  :BusinessService ;
+.
+
+:OwnsAndGoverns
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :ownsAndGoverns ;
+    skos:prefLabel       "Owns And Governs"@en ;
+    skos:definition      '''The relationship "Owns and governs" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedOwnsAndGoverns
+    a                    owl:ObjectProperty ;
+    rdfs:range           :OwnsAndGoverns ;
+    arch:unqualifiedForm :ownsAndGoverns ;
+    arch:domainIncludes  :OrganizationUnit ;
+    skos:prefLabel       "qualified owns and governs"@en ;
+    skos:definition      '''Links the source of an Owns And Governs relationship to its relationship resource.'''@en ;
+.
+
+:participatesIn
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "participates in"@en ;
+    skos:definition     '''The relationship "Participates in" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor, :OrganizationUnit, :Role ;
+    arch:rangeIncludes  :CourseOfAction, :Process ;
+.
+
+:ParticipatesIn
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :participatesIn ;
+    skos:prefLabel       "Participates In"@en ;
+    skos:definition      '''The relationship "Participates in" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedParticipatesIn
+    a                    owl:ObjectProperty ;
+    rdfs:range           :ParticipatesIn ;
+    arch:unqualifiedForm :participatesIn ;
+    arch:domainIncludes  :Actor, :OrganizationUnit, :Role ;
+    skos:prefLabel       "qualified participates in"@en ;
+    skos:definition      '''Links the source of a Participates In relationship to its relationship resource.'''@en ;
+.
+
+:performs
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "performs"@en ;
+    skos:definition     '''The relationship "Performs" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor, :Role ;
+    arch:rangeIncludes  :Function, :Process ;
+.
+
+:Performs
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :performs ;
+    skos:prefLabel       "Performs"@en ;
+    skos:definition      '''The relationship "Performs" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedPerforms
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Performs ;
+    arch:unqualifiedForm :performs ;
+    arch:domainIncludes  :Actor, :Role ;
+    skos:prefLabel       "qualified performs"@en ;
+    skos:definition      '''Links the source of a Performs relationship to its relationship resource.'''@en ;
+.
+
+:performsTaskIn
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "performs task in"@en ;
+    skos:altLabel       "performs a task in"@en ;
+    skos:definition     '''The relationship "Performs task in" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    skos:editorialNote  '''The table of the metamodel has "Performs task in" and "Performs a task in". This
+ontology states both with this predicate.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor ;
+    arch:rangeIncludes  :Role, :ValueStream ;
+.
+
+:PerformsTaskIn
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :performsTaskIn ;
+    skos:prefLabel       "Performs Task In"@en ;
+    skos:altLabel        "Performs A Task In"@en ;
+    skos:definition      '''The relationship "Performs task in" of the TOGAF Enterprise Metamodel, stated from
+its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedPerformsTaskIn
+    a                    owl:ObjectProperty ;
+    rdfs:range           :PerformsTaskIn ;
+    arch:unqualifiedForm :performsTaskIn ;
+    arch:domainIncludes  :Actor ;
+    skos:prefLabel       "qualified performs task in"@en ;
+    skos:definition      '''Links the source of a Performs Task In relationship to its relationship resource.'''@en ;
+.
+
+:precedes
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "precedes"@en ;
+    skos:definition     '''The relationship "Precedes, follows" of the TOGAF Enterprise Metamodel, stated from
+the process that precedes to the process that follows.'''@en ;
+    skos:editorialNote  '''The table of the metamodel has "Precedes, follows" between one process and another.
+This ontology states each of the two words with a predicate of its own, :precedes and :follows.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Process ;
+    arch:rangeIncludes  :Process ;
+.
+
+:Precedes
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :precedes ;
+    skos:prefLabel       "Precedes"@en ;
+    skos:definition      '''The relationship "Precedes, follows" of the TOGAF Enterprise Metamodel, stated from
+the process that precedes to the process that follows.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedPrecedes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Precedes ;
+    arch:unqualifiedForm :precedes ;
+    arch:domainIncludes  :Process ;
+    skos:prefLabel       "qualified precedes"@en ;
+    skos:definition      '''Links the source of a Precedes relationship to its relationship resource.'''@en ;
+.
+
+:providesGovernedInterfaceToAccess
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "provides governed interface to access"@en ;
+    skos:definition     '''The relationship "Provides governed interface to access" of the TOGAF Enterprise
+Metamodel, stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService ;
+    arch:rangeIncludes  :Function ;
+.
+
+:ProvidesGovernedInterfaceToAccess
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :providesGovernedInterfaceToAccess ;
+    skos:prefLabel       "Provides Governed Interface To Access"@en ;
+    skos:definition      '''The relationship "Provides governed interface to access" of the TOGAF Enterprise
+Metamodel, stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedProvidesGovernedInterfaceToAccess
+    a                    owl:ObjectProperty ;
+    rdfs:range           :ProvidesGovernedInterfaceToAccess ;
+    arch:unqualifiedForm :providesGovernedInterfaceToAccess ;
+    arch:domainIncludes  :BusinessService ;
+    skos:prefLabel       "qualified provides governed interface to access"@en ;
+    skos:definition      '''Links the source of a Provides Governed Interface To Access relationship to its relationship resource.'''@en ;
+.
+
+:providesPlatformFor
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "provides platform for"@en ;
+    skos:definition     '''The relationship "Provides platform for" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :LogicalTechnologyComponent ;
+    arch:rangeIncludes  :BusinessService ;
+.
+
+:ProvidesPlatformFor
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :providesPlatformFor ;
+    skos:prefLabel       "Provides Platform For"@en ;
+    skos:definition      '''The relationship "Provides platform for" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedProvidesPlatformFor
+    a                    owl:ObjectProperty ;
+    rdfs:range           :ProvidesPlatformFor ;
+    arch:unqualifiedForm :providesPlatformFor ;
+    arch:domainIncludes  :LogicalTechnologyComponent ;
+    skos:prefLabel       "qualified provides platform for"@en ;
+    skos:definition      '''Links the source of a Provides Platform For relationship to its relationship resource.'''@en ;
+.
+
+:realizes
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "realizes"@en ;
+    skos:definition     '''The relationship "Realizes" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :CourseOfAction, :DataEntity, :Objective, :PhysicalApplicationComponent,
+                        :PhysicalDataComponent, :PhysicalTechnologyComponent ;
+    arch:rangeIncludes  :BusinessInformation, :Goal, :LogicalApplicationComponent,
+                        :LogicalDataComponent, :LogicalTechnologyComponent ;
+.
+
+:Realizes
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :realizes ;
+    skos:prefLabel       "Realizes"@en ;
+    skos:definition      '''The relationship "Realizes" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedRealizes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Realizes ;
+    arch:unqualifiedForm :realizes ;
+    arch:domainIncludes  :CourseOfAction, :DataEntity, :Objective, :PhysicalApplicationComponent,
+                         :PhysicalDataComponent, :PhysicalTechnologyComponent ;
+    skos:prefLabel       "qualified realizes"@en ;
+    skos:definition      '''Links the source of a Realizes relationship to its relationship resource.'''@en ;
+.
+
+:relatesTo
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "relates to"@en ;
+    skos:definition     '''The relationship "Relates to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :DataEntity ;
+    arch:rangeIncludes  :DataEntity ;
+.
+
+:RelatesTo
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :relatesTo ;
+    skos:prefLabel       "Relates To"@en ;
+    skos:definition      '''The relationship "Relates to" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedRelatesTo
+    a                    owl:ObjectProperty ;
+    rdfs:range           :RelatesTo ;
+    arch:unqualifiedForm :relatesTo ;
+    arch:domainIncludes  :DataEntity ;
+    skos:prefLabel       "qualified relates to"@en ;
+    skos:definition      '''Links the source of a Relates To relationship to its relationship resource.'''@en ;
+.
+
+:residesWithin
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "resides within"@en ;
+    skos:definition     '''The relationship "Resides within" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :DataEntity ;
+    arch:rangeIncludes  :LogicalDataComponent ;
+.
+
+:ResidesWithin
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :residesWithin ;
+    skos:prefLabel       "Resides Within"@en ;
+    skos:definition      '''The relationship "Resides within" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedResidesWithin
+    a                    owl:ObjectProperty ;
+    rdfs:range           :ResidesWithin ;
+    arch:unqualifiedForm :residesWithin ;
+    arch:domainIncludes  :DataEntity ;
+    skos:prefLabel       "qualified resides within"@en ;
+    skos:definition      '''Links the source of a Resides Within relationship to its relationship resource.'''@en ;
+.
+
+:resolves
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "resolves"@en ;
+    skos:definition     '''The relationship "Resolves" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor, :BusinessService, :Process ;
+    arch:rangeIncludes  :Event ;
+.
+
+:Resolves
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :resolves ;
+    skos:prefLabel       "Resolves"@en ;
+    skos:definition      '''The relationship "Resolves" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedResolves
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Resolves ;
+    arch:unqualifiedForm :resolves ;
+    arch:domainIncludes  :Actor, :BusinessService, :Process ;
+    skos:prefLabel       "qualified resolves"@en ;
+    skos:definition      '''Links the source of a Resolves relationship to its relationship resource.'''@en ;
+.
+
+:serves
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "serves"@en ;
+    skos:definition     '''The relationship "Serves" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :LogicalTechnologyComponent, :PhysicalTechnologyComponent,
+                        :TechnologyService ;
+    arch:rangeIncludes  :ApplicationService, :LogicalApplicationComponent,
+                        :PhysicalApplicationComponent ;
+.
+
+:Serves
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :serves ;
+    skos:prefLabel       "Serves"@en ;
+    skos:definition      '''The relationship "Serves" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedServes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Serves ;
+    arch:unqualifiedForm :serves ;
+    arch:domainIncludes  :LogicalTechnologyComponent, :PhysicalTechnologyComponent,
+                         :TechnologyService ;
+    skos:prefLabel       "qualified serves"@en ;
+    skos:definition      '''Links the source of a Serves relationship to its relationship resource.'''@en ;
+.
+
+:setsPerformanceCriteriaFor
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "sets performance criteria for"@en ;
+    skos:definition     '''The relationship "Sets performance criteria for" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Measure ;
+    arch:rangeIncludes  :Objective ;
+.
+
+:SetsPerformanceCriteriaFor
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :setsPerformanceCriteriaFor ;
+    skos:prefLabel       "Sets Performance Criteria For"@en ;
+    skos:definition      '''The relationship "Sets performance criteria for" of the TOGAF Enterprise Metamodel,
+stated from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedSetsPerformanceCriteriaFor
+    a                    owl:ObjectProperty ;
+    rdfs:range           :SetsPerformanceCriteriaFor ;
+    arch:unqualifiedForm :setsPerformanceCriteriaFor ;
+    arch:domainIncludes  :Measure ;
+    skos:prefLabel       "qualified sets performance criteria for"@en ;
+    skos:definition      '''Links the source of a Sets Performance Criteria For relationship to its relationship resource.'''@en ;
+.
+
+:supplies
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "supplies"@en ;
+    skos:definition     '''The relationship "Supplies" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :LogicalTechnologyComponent ;
+    arch:rangeIncludes  :TechnologyService ;
+.
+
+:Supplies
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :supplies ;
+    skos:prefLabel       "Supplies"@en ;
+    skos:definition      '''The relationship "Supplies" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedSupplies
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Supplies ;
+    arch:unqualifiedForm :supplies ;
+    arch:domainIncludes  :LogicalTechnologyComponent ;
+    skos:prefLabel       "qualified supplies"@en ;
+    skos:definition      '''Links the source of a Supplies relationship to its relationship resource.'''@en ;
+.
+
+:suppliesOrConsumes
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "supplies or consumes"@en ;
+    skos:definition     '''The relationship "Supplies or consumes" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor ;
+    arch:rangeIncludes  :DataEntity ;
+.
+
+:SuppliesOrConsumes
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :suppliesOrConsumes ;
+    skos:prefLabel       "Supplies Or Consumes"@en ;
+    skos:definition      '''The relationship "Supplies or consumes" of the TOGAF Enterprise Metamodel, stated
+from its source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedSuppliesOrConsumes
+    a                    owl:ObjectProperty ;
+    rdfs:range           :SuppliesOrConsumes ;
+    arch:unqualifiedForm :suppliesOrConsumes ;
+    arch:domainIncludes  :Actor ;
+    skos:prefLabel       "qualified supplies or consumes"@en ;
+    skos:definition      '''Links the source of a Supplies Or Consumes relationship to its relationship resource.'''@en ;
+.
+
+:supports
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "supports"@en ;
+    skos:definition     '''The relationship "Supports" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessService, :Function, :Process ;
+    arch:rangeIncludes  :Actor, :Function, :Process ;
+.
+
+:Supports
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :supports ;
+    skos:prefLabel       "Supports"@en ;
+    skos:definition      '''The relationship "Supports" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedSupports
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Supports ;
+    arch:unqualifiedForm :supports ;
+    arch:domainIncludes  :BusinessService, :Function, :Process ;
+    skos:prefLabel       "qualified supports"@en ;
+    skos:definition      '''Links the source of a Supports relationship to its relationship resource.'''@en ;
+.
+
+:triggers
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "triggers"@en ;
+    skos:definition     '''The relationship "Triggers" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :Actor ;
+    arch:rangeIncludes  :Process ;
+.
+
+:Triggers
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :triggers ;
+    skos:prefLabel       "Triggers"@en ;
+    skos:definition      '''The relationship "Triggers" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedTriggers
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Triggers ;
+    arch:unqualifiedForm :triggers ;
+    arch:domainIncludes  :Actor ;
+    skos:prefLabel       "qualified triggers"@en ;
+    skos:definition      '''Links the source of a Triggers relationship to its relationship resource.'''@en ;
+.
+
+:usedBy
+    a                   owl:ObjectProperty ;
+    rdfs:subPropertyOf  arch:dependencyOf ;
+    skos:prefLabel      "used by"@en ;
+    skos:altLabel       "is used by"@en ;
+    skos:definition     '''The relationship "Used by" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    skos:scopeNote      '''What an element is used by depends on it: a subproperty of the core's arch:dependencyOf
+(core 0.7.0, DD-44).'''@en ;
+    skos:editorialNote  '''The table of the metamodel has "Used by" and "Is used by". This ontology states both
+with this predicate.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :ApplicationService, :BusinessCapability, :BusinessInformation, :DataEntity,
+                        :LogicalApplicationComponent, :PhysicalApplicationComponent,
+                        :PhysicalDataComponent, :Process ;
+    arch:rangeIncludes  :ApplicationService, :BusinessCapability, :BusinessInformation, :DataEntity,
+                        :LogicalDataComponent, :OrganizationUnit, :PhysicalApplicationComponent,
+                        :PhysicalDataComponent ;
+.
+
+:UsedBy
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :usedBy ;
+    skos:prefLabel       "Used By"@en ;
+    skos:altLabel        "Is Used By"@en ;
+    skos:definition      '''The relationship "Used by" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedUsedBy
+    a                    owl:ObjectProperty ;
+    rdfs:range           :UsedBy ;
+    arch:unqualifiedForm :usedBy ;
+    arch:domainIncludes  :ApplicationService, :BusinessCapability, :BusinessInformation,
+                         :DataEntity, :LogicalApplicationComponent, :PhysicalApplicationComponent,
+                         :PhysicalDataComponent, :Process ;
+    skos:prefLabel       "qualified used by"@en ;
+    skos:definition      '''Links the source of a Used By relationship to its relationship resource.'''@en ;
+.
+
+:usedToDerive
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "used to derive"@en ;
+    skos:definition     '''The relationship "Used to derive" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessInformation ;
+    arch:rangeIncludes  :BusinessService ;
+.
+
+:UsedToDerive
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :usedToDerive ;
+    skos:prefLabel       "Used To Derive"@en ;
+    skos:definition      '''The relationship "Used to derive" of the TOGAF Enterprise Metamodel, stated from its
+source entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedUsedToDerive
+    a                    owl:ObjectProperty ;
+    rdfs:range           :UsedToDerive ;
+    arch:unqualifiedForm :usedToDerive ;
+    arch:domainIncludes  :BusinessInformation ;
+    skos:prefLabel       "qualified used to derive"@en ;
+    skos:definition      '''Links the source of a Used To Derive relationship to its relationship resource.'''@en ;
+.
+
+:uses
+    a                   owl:ObjectProperty ;
+    skos:prefLabel      "uses"@en ;
+    skos:definition     '''The relationship "Uses" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source      <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+    arch:domainIncludes :BusinessCapability, :BusinessInformation, :BusinessService,
+                        :LogicalDataComponent ;
+    arch:rangeIncludes  :ApplicationService, :BusinessInformation, :LogicalApplicationComponent,
+                        :Process ;
+.
+
+:Uses
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :uses ;
+    skos:prefLabel       "Uses"@en ;
+    skos:definition      '''The relationship "Uses" of the TOGAF Enterprise Metamodel, stated from its source
+entity to its target entity.'''@en ;
+    dcterms:source       <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html#tag_02_06> ;
+.
+
+:qualifiedUses
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Uses ;
+    arch:unqualifiedForm :uses ;
+    arch:domainIncludes  :BusinessCapability, :BusinessInformation, :BusinessService,
+                         :LogicalDataComponent ;
+    skos:prefLabel       "qualified uses"@en ;
+    skos:definition      '''Links the source of a Uses relationship to its relationship resource.'''@en ;
 .

@@ -23,7 +23,7 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF 10 Taxonomy"@en ;
     dcterms:created               "2026-05-11"^^xsd:date ;
-    dcterms:modified              "2026-12-25"^^xsd:date ;
+    dcterms:modified              "2026-12-26"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionInfo               "10.0"@en ;
@@ -88,7 +88,33 @@
 
 :MetamodelRelationships a skos:Concept ; skos:broader :RelationshipKind ;
     skos:prefLabel "Metamodel Relationships"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
-    skos:narrower togaf:Supports, togaf:Realizes, togaf:Governs, togaf:UsedBy,
-                  togaf:Accesses, togaf:CommunicatesWith, togaf:DecomposesInto,
-                  togaf:DependsOn, togaf:Tracks, togaf:Contains,
-                  togaf:IsRealizedThrough .
+    skos:narrower togaf:Addresses, togaf:AppliesTo,
+                  togaf:AutomatesSomeOrAllOf, togaf:BelongsTo,
+                  togaf:CommunicatesWith, togaf:Consumes, togaf:Contains,
+                  togaf:Creates, togaf:Decomposes, togaf:Delivers,
+                  togaf:Enables, togaf:Encapsulates,
+                  togaf:EnsuresCorrectOperationOf, togaf:Follows,
+                  togaf:Generates, togaf:GovernsAndMeasures, togaf:Implements,
+                  togaf:Influences, togaf:InteractsWith, togaf:Involves,
+                  togaf:IsAccessedAndUpdatedThrough, togaf:IsBoundedBy,
+                  togaf:IsDeliveredBy, togaf:IsDependentOn,
+                  togaf:IsDerivedFrom, togaf:IsEnabledBy, togaf:IsGeneratedBy,
+                  togaf:IsGovernedAndMeasuredBy, togaf:IsGuidedBy,
+                  togaf:IsImplementedOn, togaf:IsInfluencedBy,
+                  togaf:IsMadeSpecific, togaf:IsMotivatedBy,
+                  togaf:IsOperationalizedBy, togaf:IsOwnedAndGovernedBy,
+                  togaf:IsOwnedBy, togaf:IsPerformedBy, togaf:IsProducedBy,
+                  togaf:IsProvidedTo, togaf:IsRealizedBy,
+                  togaf:IsRealizedThrough, togaf:IsResolvedBy,
+                  togaf:IsServedBy, togaf:IsSuppliedBy,
+                  togaf:IsSuppliedOrConsumedBy, togaf:IsTrackedAgainst,
+                  togaf:IsTriggeredBy, togaf:Meets, togaf:Motivates,
+                  togaf:Operationalizes, togaf:Orchestrates,
+                  togaf:OwnsAndGoverns, togaf:ParticipatesIn, togaf:Performs,
+                  togaf:PerformsTaskIn, togaf:Precedes,
+                  togaf:ProvidesGovernedInterfaceToAccess,
+                  togaf:ProvidesPlatformFor, togaf:Realizes, togaf:RelatesTo,
+                  togaf:ResidesWithin, togaf:Resolves, togaf:Serves,
+                  togaf:SetsPerformanceCriteriaFor, togaf:Supplies,
+                  togaf:SuppliesOrConsumes, togaf:Supports, togaf:Triggers,
+                  togaf:UsedBy, togaf:UsedToDerive, togaf:Uses .
