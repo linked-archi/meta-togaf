@@ -97,7 +97,7 @@ SELECT ?element ?label ?type ?description WHERE {
     ?element a ?type ; skos:prefLabel ?label .
     VALUES ?type {
         togaf:LogicalApplicationComponent togaf:LogicalTechnologyComponent
-        togaf:BusinessService togaf:Platform togaf:Vision
+        togaf:BusinessService
     }
     OPTIONAL { ?element skos:definition ?description }
     FILTER(lang(?label) = "en")
@@ -144,6 +144,9 @@ SELECT ?element ?label ?type ?description WHERE {
 } ORDER BY ?type ?label
 """^^xsd:string .
 
+## The table of relationships of the TOGAF Enterprise Metamodel relates data and what accesses it
+## in both directions, so the "accesses" column reads the statements at either end. DISTINCT gives
+## one row where a model states both.
 :ADD-S2 a arch:TemplateSection ; arch:sectionOrder 2 ;
     arch:sectionViewpoint togafvp:DataEntityComponentCatalog ;
     arch:sectionResultKey "dataArchitecture" ;
@@ -153,12 +156,14 @@ SELECT ?element ?label ?type ?description WHERE {
 PREFIX togaf: <https://meta.linked.archi/togaf/onto#>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?element ?label ?type ?description ?accesses WHERE {
+SELECT DISTINCT ?element ?label ?type ?description ?accesses WHERE {
     ?element a ?type ; skos:prefLabel ?label .
     VALUES ?type { togaf:DataEntity togaf:LogicalDataComponent togaf:PhysicalDataComponent }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?proc togaf:usedBy|togaf:isAccessedAndUpdatedThrough|togaf:suppliesOrConsumes ?element .
+        ?proc togaf:usedBy|togaf:isAccessedAndUpdatedThrough|togaf:suppliesOrConsumes|
+              ^togaf:usedBy|^togaf:isAccessedAndUpdatedThrough|^togaf:isSuppliedOrConsumedBy|
+              ^togaf:uses ?element .
         ?proc skos:prefLabel ?accesses .
         FILTER(lang(?accesses) = "en")
     }
@@ -170,7 +175,7 @@ SELECT ?element ?label ?type ?description ?accesses WHERE {
     arch:sectionViewpoint togafvp:ApplicationPortfolioCatalog ;
     arch:sectionResultKey "applicationArchitecture" ;
     skos:prefLabel "3. Application Architecture"@en ;
-    skos:definition "Logical and physical application components, services, interfaces."@en ;
+    skos:definition "Logical and physical application components and services."@en ;
     arch:sectionQuery """
 PREFIX togaf: <https://meta.linked.archi/togaf/onto#>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
@@ -179,7 +184,7 @@ SELECT ?element ?label ?type ?description ?supports WHERE {
     ?element a ?type ; skos:prefLabel ?label .
     VALUES ?type {
         togaf:LogicalApplicationComponent togaf:PhysicalApplicationComponent
-        togaf:ApplicationService togaf:ApplicationInterface
+        togaf:ApplicationService
     }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
@@ -195,7 +200,7 @@ SELECT ?element ?label ?type ?description ?supports WHERE {
     arch:sectionViewpoint togafvp:TechnologyPortfolioCatalog ;
     arch:sectionResultKey "technologyArchitecture" ;
     skos:prefLabel "4. Technology Architecture"@en ;
-    skos:definition "Logical and physical technology components, services, platforms."@en ;
+    skos:definition "Logical and physical technology components and services."@en ;
     arch:sectionQuery """
 PREFIX togaf: <https://meta.linked.archi/togaf/onto#>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
@@ -204,7 +209,7 @@ SELECT ?element ?label ?type ?description ?supports WHERE {
     ?element a ?type ; skos:prefLabel ?label .
     VALUES ?type {
         togaf:LogicalTechnologyComponent togaf:PhysicalTechnologyComponent
-        togaf:TechnologyService togaf:TechnologyInterface togaf:Platform
+        togaf:TechnologyService
     }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
