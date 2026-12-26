@@ -55,7 +55,7 @@ SELECT ?element ?label ?type ?description ?concern WHERE {
     VALUES ?type { togaf:Actor togaf:OrganizationUnit togaf:Role }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?element togaf:tracks ?g .
+        ?element togaf:isMotivatedBy ?g .
         ?g skos:prefLabel ?concern .
         FILTER(lang(?concern) = "en")
     }
@@ -158,7 +158,7 @@ SELECT ?element ?label ?type ?description ?accesses WHERE {
     VALUES ?type { togaf:DataEntity togaf:LogicalDataComponent togaf:PhysicalDataComponent }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?proc togaf:accesses ?element .
+        ?proc togaf:usedBy|togaf:isAccessedAndUpdatedThrough|togaf:suppliesOrConsumes ?element .
         ?proc skos:prefLabel ?accesses .
         FILTER(lang(?accesses) = "en")
     }
@@ -183,7 +183,7 @@ SELECT ?element ?label ?type ?description ?supports WHERE {
     }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?element togaf:supports ?svc .
+        ?element togaf:automatesSomeOrAllOf|togaf:implements|togaf:realizes ?svc .
         ?svc skos:prefLabel ?supports .
         FILTER(lang(?supports) = "en")
     }
@@ -208,7 +208,7 @@ SELECT ?element ?label ?type ?description ?supports WHERE {
     }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?element togaf:supports ?app .
+        ?element togaf:serves ?app .
         ?app skos:prefLabel ?supports .
         FILTER(lang(?supports) = "en")
     }
@@ -292,12 +292,16 @@ SELECT ?element ?label ?description WHERE {
 } ORDER BY ?label
 """^^xsd:string .
 
+## Requirement, Constraint and Assumption are in no row of the table of relationships of the
+## TOGAF Enterprise Metamodel, so the "governs" column reads arch:associatedWith of the
+## Linked.Archi core ontology.
 :ARS-S3 a arch:TemplateSection ; arch:sectionOrder 3 ;
     arch:sectionViewpoint togafvp:PrinciplesCatalog ;
     arch:sectionResultKey "requirements" ;
     skos:prefLabel "3. Requirements & Constraints"@en ;
     skos:definition "Architecture requirements, constraints, and assumptions."@en ;
     arch:sectionQuery """
+PREFIX arch:  <https://meta.linked.archi/core#>
 PREFIX togaf: <https://meta.linked.archi/togaf/onto#>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
 
@@ -306,7 +310,7 @@ SELECT ?element ?label ?type ?description ?governs WHERE {
     VALUES ?type { togaf:Requirement togaf:Constraint togaf:Assumption }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?element togaf:governs ?target .
+        ?element arch:associatedWith ?target .
         ?target skos:prefLabel ?governs .
         FILTER(lang(?governs) = "en")
     }
@@ -330,12 +334,15 @@ and the implementation schedule. Produced during Phases E and F.'''@en ;
     arch:templateHasFormat archdt:MarkdownFormat, archdt:PDFFormat ;
 .
 
+## The table of relationships of the TOGAF Enterprise Metamodel relates no two work packages,
+## so the "dependsOn" column reads arch:dependsOn of the Linked.Archi core ontology.
 :AR-S1 a arch:TemplateSection ; arch:sectionOrder 1 ;
     arch:sectionViewpoint togafvp:ProjectContextDiagram ;
     arch:sectionResultKey "workPackages" ;
     skos:prefLabel "1. Work Packages"@en ;
     skos:definition "Implementation work packages and their dependencies."@en ;
     arch:sectionQuery """
+PREFIX arch:  <https://meta.linked.archi/core#>
 PREFIX togaf: <https://meta.linked.archi/togaf/onto#>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
 
@@ -343,7 +350,7 @@ SELECT ?element ?label ?description ?dependsOn WHERE {
     ?element a togaf:WorkPackage ; skos:prefLabel ?label .
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?element togaf:dependsOn ?dep .
+        ?element arch:dependsOn ?dep .
         ?dep skos:prefLabel ?dependsOn .
         FILTER(lang(?dependsOn) = "en")
     }
@@ -390,7 +397,7 @@ SELECT ?element ?label ?description ?realizedBy WHERE {
     ?element a togaf:Capability ; skos:prefLabel ?label .
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?wp togaf:realizes ?element .
+        ?wp togaf:delivers ?element .
         ?wp skos:prefLabel ?realizedBy .
         FILTER(lang(?realizedBy) = "en")
     }
@@ -451,7 +458,7 @@ SELECT ?element ?label ?type ?description ?tracks WHERE {
     VALUES ?type { togaf:Contract togaf:Measure }
     OPTIONAL { ?element skos:definition ?description }
     OPTIONAL {
-        ?element togaf:tracks ?target .
+        ?element togaf:governsAndMeasures|togaf:setsPerformanceCriteriaFor ?target .
         ?target skos:prefLabel ?tracks .
         FILTER(lang(?tracks) = "en")
     }
