@@ -30,7 +30,13 @@
     },
     {
       "file": "togaf-shapes.ttl",
-      "namespace": "https://meta.linked.archi/togaf/shapes#"
+      "namespace": "https://meta.linked.archi/togaf/shapes#",
+      "previousVersions": [
+        {
+          "version": "0.1.0",
+          "file": "versions/0.1.0/togaf-shapes.ttl"
+        }
+      ]
     },
     {
       "file": "togaf-vp.ttl",

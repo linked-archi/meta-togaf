@@ -61,7 +61,8 @@ and deliverable templates.'''@en ;
     ## Content Metamodel — entity types and relationships
     arch:modelConcepts            <https://meta.linked.archi/togaf/onto#> ;
 
-    ## SHACL shapes — element naming (TOGAF 10 and 9.2 namespaces)
+    ## SHACL shapes — element naming (TOGAF 10 and 9.2 namespaces), and the pairs of
+    ## entities that each relationship relates (TOGAF 10)
     ## File: togaf-shapes.ttl
     arch:formalRules              <https://meta.linked.archi/togaf/shapes#> ;
 
