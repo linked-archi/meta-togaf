@@ -11,6 +11,7 @@
 @prefix arch:    <https://meta.linked.archi/core#> .
 @prefix archvp:  <https://meta.linked.archi/core-viewpoints#> .
 @prefix togaftax: <https://meta.linked.archi/togaf/tax#> .
+@prefix togafnot: <https://meta.linked.archi/togaf/notation#> .
 @prefix togafvp: <https://meta.linked.archi/togaf/viewpoints#> .
 @prefix togafdt: <https://meta.linked.archi/togaf/deliverable-templates#> .
 @prefix :        <https://meta.linked.archi/togaf/metamodel#> .
@@ -25,10 +26,10 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF Metamodel Definition"@en ;
     dcterms:description                '''Metamodel manifest for TOGAF. Ties together the Content Metamodel
-ontology, ADM taxonomy, viewpoints, deliverable templates, and SHACL shapes
-into a single discoverable resource.'''@en ;
+ontology, ADM taxonomy, visual notation, viewpoints, deliverable templates, and
+SHACL shapes into a single discoverable resource.'''@en ;
     dcterms:created               "2019-03-17"^^xsd:date ;
-    dcterms:modified              "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-27"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionIRI                <https://meta.linked.archi/togaf/metamodel/10.0#> ;
@@ -53,8 +54,8 @@ Metamodel, and Architecture Content Framework.'''@en ;
     a                             arch:Metamodel ;
     skos:prefLabel                "TOGAF Metamodel"@en ;
     dcterms:description               '''The complete TOGAF metamodel definition, aggregating the Content
-Metamodel ontology, ADM taxonomy, viewpoints (catalogs, matrices, diagrams),
-and deliverable templates.'''@en ;
+Metamodel ontology, ADM taxonomy, visual notation, viewpoints (catalogs, matrices,
+diagrams), and deliverable templates.'''@en ;
 
     arch:basedOnFramework         :TOGAFFramework ;
 
@@ -80,6 +81,10 @@ and deliverable templates.'''@en ;
 
     ## Concept classification — SKOS taxonomy
     arch:conceptClassification    <https://meta.linked.archi/togaf/tax#> ;
+
+    ## Visual notation set — default element/relationship appearance (TOGAF 10)
+    ## File: togaf-notation.ttl
+    arch:notationSet              togafnot:TOGAFPlainNotation ;
 
     ## Viewpoint library
     arch:viewpointLibrary         togafvp:ViewpointCatalog ;

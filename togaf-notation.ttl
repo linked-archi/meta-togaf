@@ -1,0 +1,1237 @@
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix bibo:     <http://purl.org/ontology/bibo/> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix cc:       <http://creativecommons.org/ns#> .
+
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix togaf:    <https://meta.linked.archi/togaf/onto#> .
+@prefix :         <https://meta.linked.archi/togaf/notation#> .
+
+#################################################################
+# Ontology Declaration
+#################################################################
+
+<https://meta.linked.archi/togaf/notation#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/core#>,
+                                  <https://meta.linked.archi/core-vis#> ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/notation#" ;
+    vann:preferredNamespacePrefix "togafnot" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi TOGAF Plain Notation"@en ;
+    dcterms:description           '''A plain visual notation for models that use the TOGAF 10 ontology, so that a
+tool has something to draw. An element is a rectangle in the colour of its architecture domain, with the
+name of its type under its own name. A relationship is a line with an arrowhead at its target. The manifest
+https://meta.linked.archi/togaf/metamodel#TOGAF10 names the set with arch:notationSet.
+
+The notation is Linked.Archi's own and no part of the TOGAF Standard. It does not describe the types of
+the TOGAF 9.2 ontology.'''@en ;
+    dcterms:created               "2026-12-27"^^xsd:date ;
+    dcterms:modified              "2026-12-27"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en,
+                                  <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionIRI                <https://meta.linked.archi/togaf/notation/0.1.0#> ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:source                <https://meta.linked.archi/core-vis#> ;
+    rdfs:seeAlso                  <https://meta.linked.archi/togaf/tax#> ;
+.
+
+#################################################################
+# Notation set
+#################################################################
+
+:TOGAFPlainNotation
+    a               arch-vis:NotationSet ;
+    skos:prefLabel  "TOGAF plain notation"@en ;
+    skos:definition '''Rectangles and arrows for the TOGAF 10 ontology. An element is a rectangle in the
+colour of its architecture domain, labelled with its name and, under it, the name of its type. A
+relationship is a solid line with an open arrowhead at its target. Is Dependent On alone is a dashed
+line, as the core notation draws arch:DependsOn: the ontology declares its predicate a subproperty of
+arch:dependsOn.'''@en ;
+    skos:scopeNote  '''Where the metamodel relates one type to another in one way only, the types at the two
+ends of a line and its direction say which relationship it is. Where it relates them in several ways, such
+as Process to Role with Involves and Is Performed By, the line does not say which one is meant.'''@en ;
+.
+
+#################################################################
+# Label
+#
+# The label of every element: its own name, then the name of its
+# type between guillemets on the next line. The name comes first
+# because a tool cuts a label that is too long for its box at the
+# end.
+#################################################################
+
+:NameAndType
+    a                   arch-vis:LabelExpression ;
+    skos:prefLabel      "Name and type"@en ;
+    arch-vis:expression "{name}\n«{type}»" ;
+.
+
+#################################################################
+# Domain styles
+#
+# One style for each architecture domain, shared by the element
+# types of that domain. Motivation is violet, Business yellow,
+# Application blue and Technology green, much as in Linked.Archi's
+# ArchiMate notations. Data is orange, and Implementation &
+# Migration is grey.
+#
+# A diagram can be read without the colours, because the label of an
+# element names its type.
+#
+# Fill, outline, and the contrast ratios (WCAG 2) of the label
+# #101F2E on the fill, of the outline on the fill, and of the
+# outline on a white canvas:
+#
+#   Motivation:                 #D3C8EC  #4E2C98  10.53  6.20  9.82
+#   Business Architecture:      #FFF7B3  #7F6C1A  15.27  4.73  5.17
+#   Data Architecture:          #FBCBB0  #A53C0C  11.35  4.39  6.46
+#   Application Architecture:   #B8E1FB  #0F63A5  12.09  4.54  6.27
+#   Technology Architecture:    #C6F0C1  #28683A  13.23  5.31  6.71
+#   Implementation & Migration: #E8E8E8  #4A4A4A  13.63  7.23  8.86
+#################################################################
+
+:MotivationStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Motivation style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#D3C8EC" ;
+    arch-vis:lineColor     "#4E2C98" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
+
+:BusinessStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Business Architecture style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#FFF7B3" ;
+    arch-vis:lineColor     "#7F6C1A" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
+
+:DataStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Data Architecture style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#FBCBB0" ;
+    arch-vis:lineColor     "#A53C0C" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
+
+:ApplicationStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Application Architecture style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#B8E1FB" ;
+    arch-vis:lineColor     "#0F63A5" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
+
+:TechnologyStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Technology Architecture style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#C6F0C1" ;
+    arch-vis:lineColor     "#28683A" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
+
+:ImplementationStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Implementation & Migration style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#E8E8E8" ;
+    arch-vis:lineColor     "#4A4A4A" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
+
+#################################################################
+# Element notation
+#
+# One description for each element type, by domain.
+#################################################################
+
+## ── Motivation ──
+
+:PrincipleNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Principle notation"@en ;
+    arch-vis:notationFor     togaf:Principle ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:RequirementNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Requirement notation"@en ;
+    arch-vis:notationFor     togaf:Requirement ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ConstraintNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Constraint notation"@en ;
+    arch-vis:notationFor     togaf:Constraint ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:AssumptionNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Assumption notation"@en ;
+    arch-vis:notationFor     togaf:Assumption ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:GapNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Gap notation"@en ;
+    arch-vis:notationFor     togaf:Gap ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:DriverNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Driver notation"@en ;
+    arch-vis:notationFor     togaf:Driver ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:GoalNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Goal notation"@en ;
+    arch-vis:notationFor     togaf:Goal ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ObjectiveNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Objective notation"@en ;
+    arch-vis:notationFor     togaf:Objective ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:MeasureNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Measure notation"@en ;
+    arch-vis:notationFor     togaf:Measure ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:CourseOfActionNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Course of Action notation"@en ;
+    arch-vis:notationFor     togaf:CourseOfAction ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+## ── Business Architecture ──
+
+:OrganizationUnitNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Organization Unit notation"@en ;
+    arch-vis:notationFor     togaf:OrganizationUnit ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ActorNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Actor notation"@en ;
+    arch-vis:notationFor     togaf:Actor ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:RoleNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Role notation"@en ;
+    arch-vis:notationFor     togaf:Role ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:FunctionNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Function notation"@en ;
+    arch-vis:notationFor     togaf:Function ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ProcessNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Process notation"@en ;
+    arch-vis:notationFor     togaf:Process ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:EventNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Event notation"@en ;
+    arch-vis:notationFor     togaf:Event ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:BusinessServiceNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Business Service notation"@en ;
+    arch-vis:notationFor     togaf:BusinessService ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:BusinessCapabilityNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Business Capability notation"@en ;
+    arch-vis:notationFor     togaf:BusinessCapability ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:BusinessInformationNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Business Information notation"@en ;
+    arch-vis:notationFor     togaf:BusinessInformation ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ProductNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Product notation"@en ;
+    arch-vis:notationFor     togaf:Product ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ContractNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Contract notation"@en ;
+    arch-vis:notationFor     togaf:Contract ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ControlNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Control notation"@en ;
+    arch-vis:notationFor     togaf:Control ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ServiceQualityNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Service Quality notation"@en ;
+    arch-vis:notationFor     togaf:ServiceQuality ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:LocationNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Location notation"@en ;
+    arch-vis:notationFor     togaf:Location ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+## ── Data Architecture ──
+
+:DataEntityNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Data Entity notation"@en ;
+    arch-vis:notationFor     togaf:DataEntity ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :DataStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:LogicalDataComponentNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Logical Data Component notation"@en ;
+    arch-vis:notationFor     togaf:LogicalDataComponent ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :DataStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:PhysicalDataComponentNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Physical Data Component notation"@en ;
+    arch-vis:notationFor     togaf:PhysicalDataComponent ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :DataStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+## ── Application Architecture ──
+
+:LogicalApplicationComponentNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Logical Application Component notation"@en ;
+    arch-vis:notationFor     togaf:LogicalApplicationComponent ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :ApplicationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:PhysicalApplicationComponentNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Physical Application Component notation"@en ;
+    arch-vis:notationFor     togaf:PhysicalApplicationComponent ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :ApplicationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ApplicationServiceNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Application Service notation"@en ;
+    arch-vis:notationFor     togaf:ApplicationService ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :ApplicationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+## ── Technology Architecture ──
+
+:LogicalTechnologyComponentNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Logical Technology Component notation"@en ;
+    arch-vis:notationFor     togaf:LogicalTechnologyComponent ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :TechnologyStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:PhysicalTechnologyComponentNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Physical Technology Component notation"@en ;
+    arch-vis:notationFor     togaf:PhysicalTechnologyComponent ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :TechnologyStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:TechnologyServiceNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Technology Service notation"@en ;
+    arch-vis:notationFor     togaf:TechnologyService ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :TechnologyStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+## ── Implementation & Migration ──
+
+:WorkPackageNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Work Package notation"@en ;
+    arch-vis:notationFor     togaf:WorkPackage ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :ImplementationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:CapabilityNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Capability notation"@en ;
+    arch-vis:notationFor     togaf:Capability ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :ImplementationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ValueStreamNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Value Stream notation"@en ;
+    arch-vis:notationFor     togaf:ValueStream ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :ImplementationStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+#################################################################
+# Relationship notation
+#
+# One description for each relationship type, all alike but for
+# Is Dependent On. They name no colour, because tools draw
+# relationships black.
+#
+# A single description of arch:QualifiedRelationship would be
+# shorter. A tool would then use it for every other language as well
+# whose relationships have no notation (DD-42 in
+# doc/guide/design-decisions.md).
+#################################################################
+
+:AddressesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Addresses notation"@en ;
+    arch-vis:notationFor   togaf:Addresses ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:AppliesToNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Applies To notation"@en ;
+    arch-vis:notationFor   togaf:AppliesTo ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:AutomatesSomeOrAllOfNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Automates Some Or All Of notation"@en ;
+    arch-vis:notationFor   togaf:AutomatesSomeOrAllOf ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:BelongsToNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Belongs To notation"@en ;
+    arch-vis:notationFor   togaf:BelongsTo ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:CommunicatesWithNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Communicates With notation"@en ;
+    arch-vis:notationFor   togaf:CommunicatesWith ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ConsumesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Consumes notation"@en ;
+    arch-vis:notationFor   togaf:Consumes ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ContainsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Contains notation"@en ;
+    arch-vis:notationFor   togaf:Contains ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:CreatesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Creates notation"@en ;
+    arch-vis:notationFor   togaf:Creates ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:DecomposesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Decomposes notation"@en ;
+    arch-vis:notationFor   togaf:Decomposes ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:DeliversNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Delivers notation"@en ;
+    arch-vis:notationFor   togaf:Delivers ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:EnablesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Enables notation"@en ;
+    arch-vis:notationFor   togaf:Enables ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:EncapsulatesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Encapsulates notation"@en ;
+    arch-vis:notationFor   togaf:Encapsulates ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:EnsuresCorrectOperationOfNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Ensures Correct Operation Of notation"@en ;
+    arch-vis:notationFor   togaf:EnsuresCorrectOperationOf ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:FollowsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Follows notation"@en ;
+    arch-vis:notationFor   togaf:Follows ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:GeneratesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Generates notation"@en ;
+    arch-vis:notationFor   togaf:Generates ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:GovernsAndMeasuresNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Governs, Measures notation"@en ;
+    arch-vis:notationFor   togaf:GovernsAndMeasures ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ImplementsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Implements notation"@en ;
+    arch-vis:notationFor   togaf:Implements ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:InfluencesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Influences notation"@en ;
+    arch-vis:notationFor   togaf:Influences ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:InteractsWithNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Interacts With notation"@en ;
+    arch-vis:notationFor   togaf:InteractsWith ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:InvolvesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Involves notation"@en ;
+    arch-vis:notationFor   togaf:Involves ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsAccessedAndUpdatedThroughNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Accessed And Updated Through notation"@en ;
+    arch-vis:notationFor   togaf:IsAccessedAndUpdatedThrough ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsBoundedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Bounded By notation"@en ;
+    arch-vis:notationFor   togaf:IsBoundedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsDeliveredByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Delivered By notation"@en ;
+    arch-vis:notationFor   togaf:IsDeliveredBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsDependentOnNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Dependent On notation"@en ;
+    arch-vis:notationFor   togaf:IsDependentOn ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:DashedLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsDerivedFromNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Derived From notation"@en ;
+    arch-vis:notationFor   togaf:IsDerivedFrom ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsEnabledByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Enabled By notation"@en ;
+    arch-vis:notationFor   togaf:IsEnabledBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsGeneratedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Generated By notation"@en ;
+    arch-vis:notationFor   togaf:IsGeneratedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsGovernedAndMeasuredByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Governed And Measured By notation"@en ;
+    arch-vis:notationFor   togaf:IsGovernedAndMeasuredBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsGuidedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Guided By notation"@en ;
+    arch-vis:notationFor   togaf:IsGuidedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsImplementedOnNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Implemented On notation"@en ;
+    arch-vis:notationFor   togaf:IsImplementedOn ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsInfluencedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Influenced By notation"@en ;
+    arch-vis:notationFor   togaf:IsInfluencedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsMadeSpecificNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Made Specific notation"@en ;
+    arch-vis:notationFor   togaf:IsMadeSpecific ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsMotivatedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Motivated By notation"@en ;
+    arch-vis:notationFor   togaf:IsMotivatedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsOperationalizedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Operationalized By notation"@en ;
+    arch-vis:notationFor   togaf:IsOperationalizedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsOwnedAndGovernedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Owned And Governed By notation"@en ;
+    arch-vis:notationFor   togaf:IsOwnedAndGovernedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsOwnedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Owned By notation"@en ;
+    arch-vis:notationFor   togaf:IsOwnedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsPerformedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Performed By notation"@en ;
+    arch-vis:notationFor   togaf:IsPerformedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsProducedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Produced By notation"@en ;
+    arch-vis:notationFor   togaf:IsProducedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsProvidedToNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Provided To notation"@en ;
+    arch-vis:notationFor   togaf:IsProvidedTo ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsRealizedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Realized By notation"@en ;
+    arch-vis:notationFor   togaf:IsRealizedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsRealizedThroughNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Realized Through notation"@en ;
+    arch-vis:notationFor   togaf:IsRealizedThrough ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsResolvedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Resolved By notation"@en ;
+    arch-vis:notationFor   togaf:IsResolvedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsServedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Served By notation"@en ;
+    arch-vis:notationFor   togaf:IsServedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsSuppliedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Supplied By notation"@en ;
+    arch-vis:notationFor   togaf:IsSuppliedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsSuppliedOrConsumedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Supplied Or Consumed By notation"@en ;
+    arch-vis:notationFor   togaf:IsSuppliedOrConsumedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsTrackedAgainstNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Tracked Against notation"@en ;
+    arch-vis:notationFor   togaf:IsTrackedAgainst ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:IsTriggeredByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Is Triggered By notation"@en ;
+    arch-vis:notationFor   togaf:IsTriggeredBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:MeetsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Meets notation"@en ;
+    arch-vis:notationFor   togaf:Meets ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:MotivatesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Motivates notation"@en ;
+    arch-vis:notationFor   togaf:Motivates ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:OperationalizesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Operationalizes notation"@en ;
+    arch-vis:notationFor   togaf:Operationalizes ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:OrchestratesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Orchestrates notation"@en ;
+    arch-vis:notationFor   togaf:Orchestrates ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:OwnsAndGovernsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Owns And Governs notation"@en ;
+    arch-vis:notationFor   togaf:OwnsAndGoverns ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ParticipatesInNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Participates In notation"@en ;
+    arch-vis:notationFor   togaf:ParticipatesIn ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:PerformsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Performs notation"@en ;
+    arch-vis:notationFor   togaf:Performs ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:PerformsTaskInNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Performs Task In notation"@en ;
+    arch-vis:notationFor   togaf:PerformsTaskIn ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:PrecedesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Precedes notation"@en ;
+    arch-vis:notationFor   togaf:Precedes ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ProvidesGovernedInterfaceToAccessNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Provides Governed Interface To Access notation"@en ;
+    arch-vis:notationFor   togaf:ProvidesGovernedInterfaceToAccess ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ProvidesPlatformForNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Provides Platform For notation"@en ;
+    arch-vis:notationFor   togaf:ProvidesPlatformFor ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:RealizesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Realizes notation"@en ;
+    arch-vis:notationFor   togaf:Realizes ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:RelatesToNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Relates To notation"@en ;
+    arch-vis:notationFor   togaf:RelatesTo ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ResidesWithinNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Resides Within notation"@en ;
+    arch-vis:notationFor   togaf:ResidesWithin ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ResolvesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Resolves notation"@en ;
+    arch-vis:notationFor   togaf:Resolves ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:ServesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Serves notation"@en ;
+    arch-vis:notationFor   togaf:Serves ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:SetsPerformanceCriteriaForNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Sets Performance Criteria For notation"@en ;
+    arch-vis:notationFor   togaf:SetsPerformanceCriteriaFor ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:SuppliesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Supplies notation"@en ;
+    arch-vis:notationFor   togaf:Supplies ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:SuppliesOrConsumesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Supplies Or Consumes notation"@en ;
+    arch-vis:notationFor   togaf:SuppliesOrConsumes ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:SupportsNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Supports notation"@en ;
+    arch-vis:notationFor   togaf:Supports ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:TriggersNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Triggers notation"@en ;
+    arch-vis:notationFor   togaf:Triggers ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:UsedByNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Used By notation"@en ;
+    arch-vis:notationFor   togaf:UsedBy ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:UsedToDeriveNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Used To Derive notation"@en ;
+    arch-vis:notationFor   togaf:UsedToDerive ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.
+
+:UsesNotation
+    a                      arch-vis:VisualNotation ;
+    skos:prefLabel         "Uses notation"@en ;
+    arch-vis:notationFor   togaf:Uses ;
+    arch-vis:inNotationSet :TOGAFPlainNotation ;
+    arch-vis:lineStyle     arch-vis:SolidLine ;
+    arch-vis:sourceDecor   arch-vis:NoDecoration ;
+    arch-vis:targetDecor   arch-vis:OpenArrowhead ;
+.

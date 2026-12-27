@@ -29,6 +29,10 @@
       "namespace": "https://meta.linked.archi/togaf/metamodel#"
     },
     {
+      "file": "togaf-notation.ttl",
+      "namespace": "https://meta.linked.archi/togaf/notation#"
+    },
+    {
       "file": "togaf-shapes.ttl",
       "namespace": "https://meta.linked.archi/togaf/shapes#",
       "previousVersions": [
