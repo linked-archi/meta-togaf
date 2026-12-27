@@ -14,7 +14,7 @@
 <https://meta.linked.archi/togaf/tax#>
     a                skos:ConceptScheme ;
     skos:prefLabel   "TOGAF 10 Enterprise Metamodel Taxonomy"@en ;
-    dcterms:description  "Classification of TOGAF 10 entities by architecture domain, and of the relationship types."@en ;
+    dcterms:description  "Classification of TOGAF 10 entities by the groups of Figure 2-1 of Architecture Content, and of the relationship types."@en ;
     skos:hasTopConcept :ByDomain, :RelationshipKind ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
     dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
@@ -23,7 +23,7 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF 10 Taxonomy"@en ;
     dcterms:created               "2026-05-11"^^xsd:date ;
-    dcterms:modified              "2026-12-26"^^xsd:date ;
+    dcterms:modified              "2026-12-27"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionInfo               "10.0"@en ;
@@ -36,13 +36,17 @@
 :ByDomain a skos:Concept ; skos:topConceptOf <https://meta.linked.archi/togaf/tax#> ;
     skos:prefLabel "Entity by Domain"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> .
 
-:MotivationDomain a skos:Concept ; skos:broader :ByDomain ;
-    skos:prefLabel "Motivation (Principles, Requirements & Governance)"@en ;
+:PrinciplesVisionRequirementsDomain a skos:Concept ; skos:broader :ByDomain ;
+    skos:prefLabel "Architecture Principles, Vision, and Requirements"@en ;
     skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
-    rdfs:seeAlso togaf:MotivationElement ;
+    rdfs:seeAlso togaf:PrinciplesVisionRequirementsElement ;
     skos:narrower togaf:Principle, togaf:Requirement, togaf:Constraint,
-                  togaf:Assumption, togaf:Gap, togaf:Driver, togaf:Goal,
-                  togaf:Objective, togaf:Measure, togaf:CourseOfAction .
+                  togaf:Assumption, togaf:Gap, togaf:Location .
+
+:MotivationDomain a skos:Concept ; skos:broader :ByDomain ;
+    skos:prefLabel "Motivation"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    rdfs:seeAlso togaf:MotivationElement ;
+    skos:narrower togaf:Driver, togaf:Goal, togaf:Objective, togaf:Measure .
 
 :BusinessDomain a skos:Concept ; skos:broader :ByDomain ;
     skos:prefLabel "Business Architecture"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
@@ -51,7 +55,7 @@
                  togaf:Process, togaf:Event, togaf:BusinessService,
                  togaf:BusinessCapability, togaf:BusinessInformation,
                  togaf:Product, togaf:Contract, togaf:Control,
-                 togaf:ServiceQuality, togaf:Location .
+                 togaf:ServiceQuality, togaf:CourseOfAction, togaf:ValueStream .
 
 :DataDomain a skos:Concept ; skos:broader :ByDomain ;
     skos:prefLabel "Data Architecture"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
@@ -71,10 +75,10 @@
     skos:narrower togaf:LogicalTechnologyComponent,
                  togaf:PhysicalTechnologyComponent, togaf:TechnologyService .
 
-:ImplementationDomain a skos:Concept ; skos:broader :ByDomain ;
-    skos:prefLabel "Implementation & Migration"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
-    rdfs:seeAlso togaf:ImplementationElement ;
-    skos:narrower togaf:WorkPackage, togaf:Capability, togaf:ValueStream .
+:RealizationDomain a skos:Concept ; skos:broader :ByDomain ;
+    skos:prefLabel "Architecture Realization"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    rdfs:seeAlso togaf:ArchitectureRealizationElement ;
+    skos:narrower togaf:WorkPackage, togaf:Capability .
 
 
 ## ── Relationship types ───────────────────────────────────────

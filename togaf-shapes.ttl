@@ -32,7 +32,7 @@
     dcterms:title                 "Linked.Archi TOGAF SHACL Shapes"@en ;
     dcterms:description           '''SHACL shapes for validating TOGAF Content Metamodel data. Covers both
 published TOGAF ontologies — TOGAF 10 (togaf:) and TOGAF 9.2 (togaf9:) — because both are
-live namespaces with the same abstract element roots.
+live namespaces.
 
 For TOGAF 10 the shapes also give the pairs of entities that each relationship relates, as the table
 of relationships of the TOGAF Enterprise Metamodel has them: for each relationship class its source
@@ -41,7 +41,7 @@ reach.
 
 This is not an official Open Group document.'''@en ;
     dcterms:created               "2026-08-04"^^xsd:date ;
-    dcterms:modified              "2026-12-26"^^xsd:date ;
+    dcterms:modified              "2026-12-27"^^xsd:date ;
     dcterms:publisher             "Linked.Archi"@en,
                                   <https://linked.archi> ;
     bibo:status                   "draft" ;
@@ -62,9 +62,9 @@ This is not an official Open Group document.'''@en ;
 # events, ArchiMate junctions), so naming policy is owned by each metamodel.
 # See DD-24 in doc/guide/design-decisions.md.
 #
-# Targets the 6 abstract architecture-domain roots in each of the two published
-# TOGAF namespaces, reaching all 84 element classes through rdfs:subClassOf
-# reasoning. TOGAF building blocks are catalogued, governed and reported on by
+# Targets the abstract architecture-domain roots of the two published TOGAF
+# namespaces, reaching every element class through rdfs:subClassOf reasoning.
+# TOGAF building blocks are catalogued, governed and reported on by
 # name, so every element is required to carry one — TOGAF has no unnamed-by-design
 # constructs.
 #
@@ -82,8 +82,9 @@ arch:Element, so the rule cannot leak onto other notations in a merged graph.'''
                    togaf:DataArchitectureElement ,
                    togaf:ApplicationArchitectureElement ,
                    togaf:TechnologyArchitectureElement ,
+                   togaf:PrinciplesVisionRequirementsElement ,
                    togaf:MotivationElement ,
-                   togaf:ImplementationElement ,
+                   togaf:ArchitectureRealizationElement ,
                    togaf9:BusinessArchitectureElement ,
                    togaf9:DataArchitectureElement ,
                    togaf9:ApplicationArchitectureElement ,

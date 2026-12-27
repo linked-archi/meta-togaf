@@ -26,12 +26,13 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                 "Linked.Archi TOGAF Plain Notation"@en ;
     dcterms:description           '''A plain visual notation for models that use the TOGAF 10 ontology, so that a
-tool has something to draw. An element is a rectangle in the colour of its architecture domain, with the
-name of its type under its own name. A relationship is a line with an arrowhead at its target. The manifest
+tool has something to draw. An element is a rectangle with the name of its type under its own name. A
+relationship is a line with an arrowhead at its target. The manifest
 https://meta.linked.archi/togaf/metamodel#TOGAF10 names the set with arch:notationSet.
 
-The notation is Linked.Archi's own and no part of the TOGAF Standard. It does not describe the types of
-the TOGAF 9.2 ontology.'''@en ;
+The colours are those that the TOGAF Standard gives the groups of entities in Figure 2-1 of Architecture
+Content. The notation is otherwise Linked.Archi's own, and no part of the standard. It does not describe
+the types of the TOGAF 9.2 ontology.'''@en ;
     dcterms:created               "2026-12-27"^^xsd:date ;
     dcterms:modified              "2026-12-27"^^xsd:date ;
     dcterms:publisher             "Linked.Archi"@en,
@@ -39,7 +40,8 @@ the TOGAF 9.2 ontology.'''@en ;
     bibo:status                   "draft" ;
     owl:versionIRI                <https://meta.linked.archi/togaf/notation/0.1.0#> ;
     owl:versionInfo               "0.1.0"@en ;
-    dcterms:source                <https://meta.linked.archi/core-vis#> ;
+    dcterms:source                <https://meta.linked.archi/core-vis#>,
+                                  <https://pubs.opengroup.org/togaf-standard/architecture-content/chap02.html> ;
     rdfs:seeAlso                  <https://meta.linked.archi/togaf/tax#> ;
 .
 
@@ -51,10 +53,10 @@ the TOGAF 9.2 ontology.'''@en ;
     a               arch-vis:NotationSet ;
     skos:prefLabel  "TOGAF plain notation"@en ;
     skos:definition '''Rectangles and arrows for the TOGAF 10 ontology. An element is a rectangle in the
-colour of its architecture domain, labelled with its name and, under it, the name of its type. A
-relationship is a solid line with an open arrowhead at its target. Is Dependent On alone is a dashed
-line, as the core notation draws arch:DependsOn: the ontology declares its predicate a subproperty of
-arch:dependsOn.'''@en ;
+colour of its group in Figure 2-1 of Architecture Content, labelled with its name and, under it, the name
+of its type. A relationship is a solid line with an open arrowhead at its target. Is Dependent On alone
+is a dashed line, as the core notation draws arch:DependsOn: the ontology declares its predicate a
+subproperty of arch:dependsOn.'''@en ;
     skos:scopeNote  '''Where the metamodel relates one type to another in one way only, the types at the two
 ends of a line and its direction say which relationship it is. Where it relates them in several ways, such
 as Process to Role with Involves and Is Performed By, the line does not say which one is meant.'''@en ;
@@ -76,36 +78,42 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
 .
 
 #################################################################
-# Domain styles
+# Group styles
 #
-# One style for each architecture domain, shared by the element
-# types of that domain. Motivation is violet, Business yellow,
-# Application blue and Technology green, much as in Linked.Archi's
-# ArchiMate notations. Data is orange, and Implementation &
-# Migration is grey.
+# One style for each group of entities, shared by the element types
+# of that group. The groups and their colours are those of Figure 2-1
+# of Architecture Content in the TOGAF Standard. Where the figure
+# draws a group in two shades, the inner one is the fill and the
+# outer one is the outline.
 #
-# A diagram can be read without the colours, because the label of an
+# Data and Application have the same colours, as in the figure. A
+# diagram can be read without the colours, because the label of an
 # element names its type.
 #
-# Fill, outline, and the contrast ratios (WCAG 2) of the label
-# #101F2E on the fill, of the outline on the fill, and of the
-# outline on a white canvas:
-#
-#   Motivation:                 #D3C8EC  #4E2C98  10.53  6.20  9.82
-#   Business Architecture:      #FFF7B3  #7F6C1A  15.27  4.73  5.17
-#   Data Architecture:          #FBCBB0  #A53C0C  11.35  4.39  6.46
-#   Application Architecture:   #B8E1FB  #0F63A5  12.09  4.54  6.27
-#   Technology Architecture:    #C6F0C1  #28683A  13.23  5.31  6.71
-#   Implementation & Migration: #E8E8E8  #4A4A4A  13.63  7.23  8.86
+# The label is dark or white, whichever has the higher contrast with
+# the fill. The lowest contrast is 5.89 (WCAG 2), on the colour of
+# Architecture Realization.
 #################################################################
+
+:PrinciplesVisionRequirementsStyle
+    a                      arch-vis:Style ;
+    skos:prefLabel         "Architecture Principles, Vision, and Requirements style"@en ;
+    arch-vis:shapeType     arch-vis:Rectangle ;
+    arch-vis:renderingMode arch-vis:ShapeOnly ;
+    arch-vis:fillColor     "#FF9900" ;
+    arch-vis:lineColor     "#FF6600" ;
+    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:defaultWidth  "160.0"^^xsd:double ;
+    arch-vis:defaultHeight "64.0"^^xsd:double ;
+.
 
 :MotivationStyle
     a                      arch-vis:Style ;
     skos:prefLabel         "Motivation style"@en ;
     arch-vis:shapeType     arch-vis:Rectangle ;
     arch-vis:renderingMode arch-vis:ShapeOnly ;
-    arch-vis:fillColor     "#D3C8EC" ;
-    arch-vis:lineColor     "#4E2C98" ;
+    arch-vis:fillColor     "#A5A5A5" ;
+    arch-vis:lineColor     "#A5A5A5" ;
     arch-vis:fontColor     "#101F2E" ;
     arch-vis:defaultWidth  "160.0"^^xsd:double ;
     arch-vis:defaultHeight "64.0"^^xsd:double ;
@@ -116,9 +124,9 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel         "Business Architecture style"@en ;
     arch-vis:shapeType     arch-vis:Rectangle ;
     arch-vis:renderingMode arch-vis:ShapeOnly ;
-    arch-vis:fillColor     "#FFF7B3" ;
-    arch-vis:lineColor     "#7F6C1A" ;
-    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:fillColor     "#003366" ;
+    arch-vis:lineColor     "#003366" ;
+    arch-vis:fontColor     "#FFFFFF" ;
     arch-vis:defaultWidth  "160.0"^^xsd:double ;
     arch-vis:defaultHeight "64.0"^^xsd:double ;
 .
@@ -128,8 +136,8 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel         "Data Architecture style"@en ;
     arch-vis:shapeType     arch-vis:Rectangle ;
     arch-vis:renderingMode arch-vis:ShapeOnly ;
-    arch-vis:fillColor     "#FBCBB0" ;
-    arch-vis:lineColor     "#A53C0C" ;
+    arch-vis:fillColor     "#00CC00" ;
+    arch-vis:lineColor     "#006600" ;
     arch-vis:fontColor     "#101F2E" ;
     arch-vis:defaultWidth  "160.0"^^xsd:double ;
     arch-vis:defaultHeight "64.0"^^xsd:double ;
@@ -140,8 +148,8 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel         "Application Architecture style"@en ;
     arch-vis:shapeType     arch-vis:Rectangle ;
     arch-vis:renderingMode arch-vis:ShapeOnly ;
-    arch-vis:fillColor     "#B8E1FB" ;
-    arch-vis:lineColor     "#0F63A5" ;
+    arch-vis:fillColor     "#00CC00" ;
+    arch-vis:lineColor     "#006600" ;
     arch-vis:fontColor     "#101F2E" ;
     arch-vis:defaultWidth  "160.0"^^xsd:double ;
     arch-vis:defaultHeight "64.0"^^xsd:double ;
@@ -152,21 +160,21 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel         "Technology Architecture style"@en ;
     arch-vis:shapeType     arch-vis:Rectangle ;
     arch-vis:renderingMode arch-vis:ShapeOnly ;
-    arch-vis:fillColor     "#C6F0C1" ;
-    arch-vis:lineColor     "#28683A" ;
-    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:fillColor     "#4D4D4D" ;
+    arch-vis:lineColor     "#4D4D4D" ;
+    arch-vis:fontColor     "#FFFFFF" ;
     arch-vis:defaultWidth  "160.0"^^xsd:double ;
     arch-vis:defaultHeight "64.0"^^xsd:double ;
 .
 
-:ImplementationStyle
+:RealizationStyle
     a                      arch-vis:Style ;
-    skos:prefLabel         "Implementation & Migration style"@en ;
+    skos:prefLabel         "Architecture Realization style"@en ;
     arch-vis:shapeType     arch-vis:Rectangle ;
     arch-vis:renderingMode arch-vis:ShapeOnly ;
-    arch-vis:fillColor     "#E8E8E8" ;
-    arch-vis:lineColor     "#4A4A4A" ;
-    arch-vis:fontColor     "#101F2E" ;
+    arch-vis:fillColor     "#CC0000" ;
+    arch-vis:lineColor     "#800000" ;
+    arch-vis:fontColor     "#FFFFFF" ;
     arch-vis:defaultWidth  "160.0"^^xsd:double ;
     arch-vis:defaultHeight "64.0"^^xsd:double ;
 .
@@ -174,17 +182,17 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
 #################################################################
 # Element notation
 #
-# One description for each element type, by domain.
+# One description for each element type, by group.
 #################################################################
 
-## ── Motivation ──
+## ── Architecture Principles, Vision, and Requirements ──
 
 :PrincipleNotation
     a                        arch-vis:VisualNotation ;
     skos:prefLabel           "Principle notation"@en ;
     arch-vis:notationFor     togaf:Principle ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:defaultStyle    :PrinciplesVisionRequirementsStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
 
@@ -193,7 +201,7 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel           "Requirement notation"@en ;
     arch-vis:notationFor     togaf:Requirement ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:defaultStyle    :PrinciplesVisionRequirementsStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
 
@@ -202,7 +210,7 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel           "Constraint notation"@en ;
     arch-vis:notationFor     togaf:Constraint ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:defaultStyle    :PrinciplesVisionRequirementsStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
 
@@ -211,7 +219,7 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel           "Assumption notation"@en ;
     arch-vis:notationFor     togaf:Assumption ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:defaultStyle    :PrinciplesVisionRequirementsStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
 
@@ -220,9 +228,20 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel           "Gap notation"@en ;
     arch-vis:notationFor     togaf:Gap ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :MotivationStyle ;
+    arch-vis:defaultStyle    :PrinciplesVisionRequirementsStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
+
+:LocationNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Location notation"@en ;
+    arch-vis:notationFor     togaf:Location ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :PrinciplesVisionRequirementsStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+## ── Motivation ──
 
 :DriverNotation
     a                        arch-vis:VisualNotation ;
@@ -255,15 +274,6 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     a                        arch-vis:VisualNotation ;
     skos:prefLabel           "Measure notation"@en ;
     arch-vis:notationFor     togaf:Measure ;
-    arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :MotivationStyle ;
-    arch-vis:labelExpression :NameAndType ;
-.
-
-:CourseOfActionNotation
-    a                        arch-vis:VisualNotation ;
-    skos:prefLabel           "Course of Action notation"@en ;
-    arch-vis:notationFor     togaf:CourseOfAction ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
     arch-vis:defaultStyle    :MotivationStyle ;
     arch-vis:labelExpression :NameAndType ;
@@ -388,10 +398,19 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     arch-vis:labelExpression :NameAndType ;
 .
 
-:LocationNotation
+:CourseOfActionNotation
     a                        arch-vis:VisualNotation ;
-    skos:prefLabel           "Location notation"@en ;
-    arch-vis:notationFor     togaf:Location ;
+    skos:prefLabel           "Course of Action notation"@en ;
+    arch-vis:notationFor     togaf:CourseOfAction ;
+    arch-vis:inNotationSet   :TOGAFPlainNotation ;
+    arch-vis:defaultStyle    :BusinessStyle ;
+    arch-vis:labelExpression :NameAndType ;
+.
+
+:ValueStreamNotation
+    a                        arch-vis:VisualNotation ;
+    skos:prefLabel           "Value Stream notation"@en ;
+    arch-vis:notationFor     togaf:ValueStream ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
     arch-vis:defaultStyle    :BusinessStyle ;
     arch-vis:labelExpression :NameAndType ;
@@ -484,14 +503,14 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     arch-vis:labelExpression :NameAndType ;
 .
 
-## ── Implementation & Migration ──
+## ── Architecture Realization ──
 
 :WorkPackageNotation
     a                        arch-vis:VisualNotation ;
     skos:prefLabel           "Work Package notation"@en ;
     arch-vis:notationFor     togaf:WorkPackage ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :ImplementationStyle ;
+    arch-vis:defaultStyle    :RealizationStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
 
@@ -500,16 +519,7 @@ as Process to Role with Involves and Is Performed By, the line does not say whic
     skos:prefLabel           "Capability notation"@en ;
     arch-vis:notationFor     togaf:Capability ;
     arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :ImplementationStyle ;
-    arch-vis:labelExpression :NameAndType ;
-.
-
-:ValueStreamNotation
-    a                        arch-vis:VisualNotation ;
-    skos:prefLabel           "Value Stream notation"@en ;
-    arch-vis:notationFor     togaf:ValueStream ;
-    arch-vis:inNotationSet   :TOGAFPlainNotation ;
-    arch-vis:defaultStyle    :ImplementationStyle ;
+    arch-vis:defaultStyle    :RealizationStyle ;
     arch-vis:labelExpression :NameAndType ;
 .
 
