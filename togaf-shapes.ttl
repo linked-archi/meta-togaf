@@ -25,7 +25,7 @@
                                   <https://meta.linked.archi/togaf9/onto#>,
                                   <https://meta.linked.archi/core-shapes#> ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
-    dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
+    dcterms:rights                '''TOGAF is a registered trademark of The Open Group. This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/shapes#" ;
     vann:preferredNamespacePrefix "togafsh" ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
@@ -39,7 +39,7 @@ of relationships of the TOGAF Enterprise Metamodel has them: for each relationsh
 entities with their target entities, and for each entity class the targets its direct statements may
 reach.
 
-This is not an official Open Group document.'''@en ;
+This is not an official Open Group document. TOGAF is a registered trademark of The Open Group.'''@en ;
     dcterms:created               "2026-08-04"^^xsd:date ;
     dcterms:modified              "2026-12-27"^^xsd:date ;
     dcterms:publisher             "Linked.Archi"@en,

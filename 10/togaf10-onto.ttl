@@ -21,7 +21,7 @@
     rdf:type                      owl:Ontology ;
     owl:imports                   <https://meta.linked.archi/core#> ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
-    dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
+    dcterms:rights                '''TOGAF is a registered trademark of The Open Group. This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/onto#" ;
     vann:preferredNamespacePrefix "togaf" ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
@@ -29,7 +29,8 @@
     dcterms:description                '''Linked.Archi ontology aligned to the TOGAF Enterprise Metamodel as defined in
 TOGAF 10 (Architecture Content, Chapter 2). Models the entity types and relationships
 of the Enterprise Metamodel as OWL classes and properties, conforming to Linked.Archi
-core ontology conventions. This is not an official Open Group document.'''@en ;
+core ontology conventions. This is not an official Open Group document. TOGAF is a
+registered trademark of The Open Group.'''@en ;
     dcterms:abstract              '''OWL representation of the TOGAF 10 Enterprise Metamodel entity types and
 relationships. Entity classes are organized into a domain-based hierarchy following
 the TOGAF Content Framework structure (Figure 2-1): Architecture Principles, Vision,

@@ -17,7 +17,7 @@
     dcterms:description  "Classification of TOGAF 10 entities by the groups of Figure 2-1 of Architecture Content, and of the relationship types."@en ;
     skos:hasTopConcept :ByDomain, :RelationshipKind ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
-    dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
+    dcterms:rights                '''TOGAF is a registered trademark of The Open Group. This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/tax#" ;
     vann:preferredNamespacePrefix "togaftax" ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
