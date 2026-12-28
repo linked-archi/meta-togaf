@@ -7,14 +7,17 @@
 @prefix cc:      <http://creativecommons.org/ns#> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix arch:    <https://meta.linked.archi/core#> .
 @prefix togaf:   <https://meta.linked.archi/togaf/onto#> .
+@prefix togafvp: <https://meta.linked.archi/togaf/viewpoints#> .
+@prefix togafdt: <https://meta.linked.archi/togaf/deliverable-templates#> .
 @prefix :        <https://meta.linked.archi/togaf/tax#> .
 
 
 <https://meta.linked.archi/togaf/tax#>
     a                skos:ConceptScheme ;
     skos:prefLabel   "TOGAF 10 Enterprise Metamodel Taxonomy"@en ;
-    dcterms:description  "Classification of TOGAF 10 entities by the groups of Figure 2-1 of Architecture Content, and of the relationship types."@en ;
+    dcterms:description  "Classification of TOGAF 10 entities by the groups of Figure 2-1 of Architecture Content, with the figure's other items, and of the relationship types."@en ;
     skos:hasTopConcept :ByDomain, :RelationshipKind ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
     dcterms:rights                '''TOGAF is a registered trademark of The Open Group. This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
@@ -23,7 +26,7 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF 10 Taxonomy"@en ;
     dcterms:created               "2026-05-11"^^xsd:date ;
-    dcterms:modified              "2026-12-27"^^xsd:date ;
+    dcterms:modified              "2026-12-28"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionInfo               "10.0"@en ;
@@ -79,6 +82,55 @@
     skos:prefLabel "Architecture Realization"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
     rdfs:seeAlso togaf:ArchitectureRealizationElement ;
     skos:narrower togaf:WorkPackage, togaf:Capability .
+
+
+## ── Other items of Figure 2-1 ────────────────────────────────
+##
+## Figure 2-1 also shows nine items that TOGAF's table of entity types
+## (Table 2-1) does not list. The ontology has no class for them, so they
+## are here as concepts only, each under its group and with the name that
+## the figure gives it. Keep the plural of names such as Standards: a tool
+## can take a concept called Standard for the class Standard of another
+## metamodel.
+
+:BusinessStrategy a skos:Concept ; skos:broader :PrinciplesVisionRequirementsDomain ;
+    skos:prefLabel "Business Strategy"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:scopeNote "In Figure 2-1 under Architecture Vision. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:TechnologyStrategy a skos:Concept ; skos:broader :PrinciplesVisionRequirementsDomain ;
+    skos:prefLabel "Technology Strategy"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:scopeNote "In Figure 2-1 under Architecture Vision. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:BusinessPrinciplesObjectivesDrivers a skos:Concept ; skos:broader :PrinciplesVisionRequirementsDomain ;
+    skos:prefLabel "Business Principles, Objectives, & Drivers"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:scopeNote "In Figure 2-1 under Architecture Vision. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:ArchitectureVision a skos:Concept ; skos:broader :PrinciplesVisionRequirementsDomain ;
+    skos:prefLabel "Architecture Vision"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    rdfs:seeAlso togafdt:ArchitectureVisionDocument ;
+    skos:scopeNote "In Figure 2-1 under Architecture Vision. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:Stakeholders a skos:Concept ; skos:broader :PrinciplesVisionRequirementsDomain ;
+    skos:prefLabel "Stakeholders"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    rdfs:seeAlso arch:Stakeholder ;
+    skos:scopeNote "In Figure 2-1 under Architecture Vision. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:ArchitectureContracts a skos:Concept ; skos:broader :RealizationDomain ;
+    skos:prefLabel "Architecture Contracts"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    rdfs:seeAlso togafvp:ArchitectureContractDocument ;
+    skos:scopeNote "In Figure 2-1 under Opportunities, Solutions, & Migration Planning. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:Standards a skos:Concept ; skos:broader :RealizationDomain ;
+    skos:prefLabel "Standards"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:scopeNote "In Figure 2-1 under Implementation Governance. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:Guidelines a skos:Concept ; skos:broader :RealizationDomain ;
+    skos:prefLabel "Guidelines"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:scopeNote "In Figure 2-1 under Implementation Governance. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
+
+:Specifications a skos:Concept ; skos:broader :RealizationDomain ;
+    skos:prefLabel "Specifications"@en ; skos:inScheme <https://meta.linked.archi/togaf/tax#> ;
+    skos:scopeNote "In Figure 2-1 under Implementation Governance. It is not an entity type of Table 2-1, so the ontology has no class for it."@en .
 
 
 ## ── Relationship types ───────────────────────────────────────
