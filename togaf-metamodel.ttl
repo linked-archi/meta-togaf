@@ -26,10 +26,10 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF Metamodel Definition"@en ;
     dcterms:description                '''Metamodel manifest for TOGAF. Ties together the Content Metamodel
-ontology, ADM taxonomy, visual notation, viewpoints, deliverable templates, and
+ontology, its taxonomy, visual notation, viewpoints, deliverable templates, and
 SHACL shapes into a single discoverable resource.'''@en ;
     dcterms:created               "2019-03-17"^^xsd:date ;
-    dcterms:modified              "2026-12-27"^^xsd:date ;
+    dcterms:modified              "2026-12-29"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionIRI                <https://meta.linked.archi/togaf/metamodel/10.0#> ;
@@ -54,8 +54,8 @@ Metamodel, and Architecture Content Framework.'''@en ;
     a                             arch:Metamodel ;
     skos:prefLabel                "TOGAF Metamodel"@en ;
     dcterms:description               '''The complete TOGAF metamodel definition, aggregating the Content
-Metamodel ontology, ADM taxonomy, visual notation, viewpoints (catalogs, matrices,
-diagrams), and deliverable templates.'''@en ;
+Metamodel ontology, its taxonomy, visual notation, viewpoints for catalogs, matrices,
+and diagrams, and deliverable templates.'''@en ;
 
     arch:basedOnFramework         :TOGAFFramework ;
 
@@ -76,7 +76,7 @@ diagrams), and deliverable templates.'''@en ;
                                   <https://meta.linked.archi/crossmappings/togaf-uaf#> ;
     ## End of the generated cross-language mappings
 
-    ## Viewpoints — catalogs, matrices, diagrams by ADM phase
+    ## Viewpoints for catalogs, matrices, and diagrams, by ADM phase
     arch:architectureViewpoints   <https://meta.linked.archi/togaf/viewpoints#> ;
 
     ## Concept classification — SKOS taxonomy

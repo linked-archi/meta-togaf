@@ -15,7 +15,7 @@
     a                skos:ConceptScheme ;
     skos:prefLabel   "TOGAF Content Metamodel Taxonomy"@en ;
     dcterms:description  "Classification of TOGAF entities by architecture domain."@en ;
-    skos:hasTopConcept :ByDomain, :ByADMPhase ;
+    skos:hasTopConcept :ByDomain ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
     dcterms:rights                '''TOGAF is a registered trademark of The Open Group. This document is not the official TOGAF documentation and is not endorsed by The Open Group; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/togaf9/tax#" ;
@@ -23,7 +23,7 @@
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:title                      "Linked.Archi TOGAF 9.2 Taxonomy"@en ;
     dcterms:created               "2019-03-17"^^xsd:date ;
-    dcterms:modified              "2026-04-24"^^xsd:date ;
+    dcterms:modified              "2026-12-29"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     owl:versionInfo               "9.2"@en ;
@@ -71,29 +71,3 @@
     skos:prefLabel "Implementation & Migration"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> ;
     rdfs:seeAlso togaf:ImplementationElement ;
     skos:narrower togaf:WorkPackage, togaf:Deliverable, togaf:Plateau, togaf:Capability .
-
-## ── By ADM Phase ─────────────────────────────────────────────
-
-:ByADMPhase a skos:Concept ; skos:topConceptOf <https://meta.linked.archi/togaf9/tax#> ;
-    skos:prefLabel "Entity by ADM Phase"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-
-:PreliminaryPhase a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Preliminary"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseA a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase A: Architecture Vision"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseB a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase B: Business Architecture"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseCData a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase C: Data Architecture"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseCApp a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase C: Application Architecture"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseD a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase D: Technology Architecture"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseE a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase E: Opportunities & Solutions"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseF a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase F: Migration Planning"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseG a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase G: Implementation Governance"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .
-:PhaseH a skos:Concept ; skos:broader :ByADMPhase ;
-    skos:prefLabel "Phase H: Architecture Change Management"@en ; skos:inScheme <https://meta.linked.archi/togaf9/tax#> .

@@ -34,7 +34,7 @@ problem being addressed, the stakeholders, their concerns, and the proposed
 solution concept. Aligned with TOGAF Architecture Vision deliverable.'''@en ;
     arch:templateResource   "templates/architecture-vision.md.hbs"^^xsd:anyURI ;
     arch:templateRequiresViewpoint
-        togafvp:StakeholderMapMatrix, togafvp:SolutionConceptDiagram,
+        togafvp:StakeholderCatalog, togafvp:SolutionConceptDiagram,
         togafvp:ValueChainDiagram ;
     arch:templateHasSection :AV-S1, :AV-S2, :AV-S3 ;
     arch:templateTargetsPurpose togafvp:Informing, togafvp:Deciding ;
@@ -42,7 +42,7 @@ solution concept. Aligned with TOGAF Architecture Vision deliverable.'''@en ;
 .
 
 :AV-S1 a arch:TemplateSection ; arch:sectionOrder 1 ;
-    arch:sectionViewpoint togafvp:StakeholderMapMatrix ;
+    arch:sectionViewpoint togafvp:StakeholderCatalog ;
     arch:sectionResultKey "stakeholders" ;
     skos:prefLabel "1. Stakeholder Map"@en ;
     skos:definition "Stakeholders, their concerns, and engagement approach."@en ;

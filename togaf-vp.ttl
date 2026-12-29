@@ -22,13 +22,14 @@
     vann:preferredNamespaceUri    "https://meta.linked.archi/togaf/viewpoints#" ;
     vann:preferredNamespacePrefix "togvp" ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
-    dcterms:title                      "TOGAF Architecture Viewpoints (Catalogs, Matrices, Diagrams)"@en ;
-    dcterms:description                '''TOGAF architecture viewpoints organized by ADM phase. Each viewpoint
-corresponds to a catalog, matrix, or diagram defined in the TOGAF Architecture
-Content Framework. Consistent across TOGAF 9.2 (Chapter 31) and TOGAF 10
-(Architecture Content, Chapter 3).'''@en ;
+    dcterms:title                      "TOGAF Architecture Viewpoints"@en ;
+    dcterms:description                '''One viewpoint for each artifact that the TOGAF Standard, 10th Edition
+lists in Architecture Content, section 3.6, by ADM phase. An artifact is a catalog, a
+matrix, or a diagram of an architecture: a view, which belongs to a model. The
+viewpoint says how artifacts of that kind are made. Documents such as the
+Architecture Contract are deliverables, not artifacts.'''@en ;
     dcterms:created               "2019-03-17"^^xsd:date ;
-    dcterms:modified              "2026-12-04"^^xsd:date ;
+    dcterms:modified              "2026-12-29"^^xsd:date ;
     dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
     dcterms:source  <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html> ;
@@ -46,16 +47,16 @@ Content Framework. Consistent across TOGAF 9.2 (Chapter 31) and TOGAF 10
 :ViewpointCatalog
     a                skos:ConceptScheme ;
     skos:prefLabel   "TOGAF Viewpoint Catalog"@en ;
-    dcterms:description  '''Classification of TOGAF architecture viewpoints by ADM phase.
-Each phase produces specific catalogs, matrices, and diagrams as defined in the
-TOGAF Architecture Content Framework.'''@en ;
-    skos:scopeNote   '''This grouping follows the TOGAF ADM phase structure. ArchiMate
+    dcterms:description  '''The TOGAF viewpoints by ADM phase. Each stands under the phase
+in which the standard lists its artifact. Two artifacts are listed in two phases, A and
+B: the Business Capability Map and the Value Stream Map.'''@en ;
+    skos:scopeNote   '''This grouping follows the TOGAF ADM phase structure. The standard
+lists no artifacts for phases G and H, so they have no group. ArchiMate
 uses a different grouping (Composition/Support/Cooperation/Realization).
 ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:hasTopConcept :PreliminaryPhaseVPs, :PhaseAVPs, :PhaseBVPs,
                        :PhaseCDataVPs, :PhaseCAppVPs, :PhaseDVPs, :PhaseEVPs,
-                       :PhaseFVPs, :PhaseGVPs, :PhaseHVPs,
-                       :RequirementsManagementVPs ;
+                       :PhaseFVPs, :RequirementsManagementVPs ;
 .
 
 :PreliminaryPhaseVPs
@@ -90,17 +91,18 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     a skos:Concept ; skos:prefLabel "Phase F: Migration Planning"@en ;
     skos:topConceptOf :ViewpointCatalog ; skos:inScheme :ViewpointCatalog ;
 .
-:PhaseGVPs
-    a skos:Concept ; skos:prefLabel "Phase G: Implementation Governance"@en ;
-    skos:topConceptOf :ViewpointCatalog ; skos:inScheme :ViewpointCatalog ;
-.
-:PhaseHVPs
-    a skos:Concept ; skos:prefLabel "Phase H: Architecture Change Management"@en ;
-    skos:topConceptOf :ViewpointCatalog ; skos:inScheme :ViewpointCatalog ;
-.
 :RequirementsManagementVPs
     a skos:Concept ; skos:prefLabel "Requirements Management"@en ;
     skos:topConceptOf :ViewpointCatalog ; skos:inScheme :ViewpointCatalog ;
+.
+
+# A concept scheme has no order of its own. The documentation page of this catalog lists the phases in this order.
+:PhaseOrder
+    a               skos:OrderedCollection ;
+    skos:prefLabel  "Phase Order"@en ;
+    skos:definition "The groups of the viewpoint catalog in the order of the ADM phases, and Requirements Management after them."@en ;
+    skos:memberList ( :PreliminaryPhaseVPs :PhaseAVPs :PhaseBVPs :PhaseCDataVPs :PhaseCAppVPs :PhaseDVPs
+                      :PhaseEVPs :PhaseFVPs :RequirementsManagementVPs ) ;
 .
 
 
@@ -124,8 +126,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :PrinciplesCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Principles Catalog"@en ;
+    skos:prefLabel "Principles Catalog Viewpoint"@en ;
     skos:definition "Captures architecture principles that describe what a good solution should look like."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_01_01> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Governing ;
     arch:includesConcept togaf:Principle ;
@@ -138,11 +141,12 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 # Phase A: Architecture Vision
 #################################################################
 
-:StakeholderMapMatrix
+:StakeholderCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Stakeholder Map Matrix"@en ;
-    skos:definition "Maps stakeholders to their concerns, influence, and engagement approach."@en ;
-    arch:viewType arch:Matrix ;
+    skos:prefLabel "Stakeholder Catalog Viewpoint"@en ;
+    skos:definition "Lists stakeholders with their concerns, influence, and engagement approach."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_01> ;
+    arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:Actor, togaf:OrganizationUnit, togaf:Role,
                          togaf:Driver, togaf:Goal ;
@@ -150,10 +154,23 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseAVPs ;
 .
 
+:ValueChainDiagram
+    a arch:Viewpoint ;
+    skos:prefLabel "Value Chain Diagram Viewpoint"@en ;
+    skos:definition "Shows the key business functions and their contribution to value creation."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_02> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Informing ;
+    arch:includesConcept togaf:Function, togaf:BusinessService ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseAVPs ;
+.
+
 :SolutionConceptDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Solution Concept Diagram"@en ;
+    skos:prefLabel "Solution Concept Diagram Viewpoint"@en ;
     skos:definition "High-level overview of the proposed solution showing key components and their interactions."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_03> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing, :Informing ;
     arch:includesConcept togaf:LogicalApplicationComponent, togaf:LogicalTechnologyComponent,
@@ -162,15 +179,42 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseAVPs ;
 .
 
-:ValueChainDiagram
+:BusinessModelDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Value Chain Diagram"@en ;
-    skos:definition "Shows the key business functions and their contribution to value creation."@en ;
+    skos:prefLabel "Business Model Diagram Viewpoint"@en ;
+    skos:definition "Shows how the enterprise creates, delivers, and captures value."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_04> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Informing ;
-    arch:includesConcept togaf:Function, togaf:BusinessService ;
+    arch:includesConcept togaf:ValueStream, togaf:Product, togaf:OrganizationUnit, togaf:Actor ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseAVPs ;
+.
+
+:BusinessCapabilityMap
+    a arch:Viewpoint ;
+    skos:prefLabel "Business Capability Map Viewpoint"@en ;
+    skos:definition "Shows the business capabilities of the enterprise."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_05>,
+                   <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_26> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Informing, :Deciding ;
+    arch:includesConcept togaf:BusinessCapability ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseAVPs, :PhaseBVPs ;
+.
+
+:ValueStreamMap
+    a arch:Viewpoint ;
+    skos:prefLabel "Value Stream Map Viewpoint"@en ;
+    skos:definition "Shows value streams and the business capabilities behind them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_06>,
+                   <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_27> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Informing, :Deciding ;
+    arch:includesConcept togaf:ValueStream, togaf:BusinessCapability ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseAVPs, :PhaseBVPs ;
 .
 
 
@@ -180,30 +224,34 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :OrganizationActorCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Organization/Actor Catalog"@en ;
+    skos:prefLabel "Organization/Actor Catalog Viewpoint"@en ;
     skos:definition "Inventory of organizations and actors within the enterprise."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_01> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing ;
-    arch:includesConcept togaf:OrganizationUnit, togaf:Actor ;
+    arch:includesConcept togaf:OrganizationUnit, togaf:Actor, togaf:Location ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
 :DriverGoalObjectiveCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Driver/Goal/Objective Catalog"@en ;
+    skos:prefLabel "Driver/Goal/Objective Catalog Viewpoint"@en ;
     skos:definition "Lists business drivers, goals, and objectives that shape the architecture."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_02> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Deciding ;
-    arch:includesConcept togaf:Driver, togaf:Goal, togaf:Objective ;
+    arch:includesConcept togaf:Driver, togaf:Goal, togaf:Objective, togaf:OrganizationUnit,
+                         togaf:Measure ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
 :RoleCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Role Catalog"@en ;
+    skos:prefLabel "Role Catalog Viewpoint"@en ;
     skos:definition "Inventory of business roles and their responsibilities."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_03> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:Role ;
@@ -213,19 +261,22 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :BusinessServiceFunctionCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Business Service/Function Catalog"@en ;
+    skos:prefLabel "Business Service/Function Catalog Viewpoint"@en ;
     skos:definition "Inventory of business services and functions provided by the enterprise."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_04> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing, :Deciding ;
-    arch:includesConcept togaf:BusinessService, togaf:Function ;
+    arch:includesConcept togaf:BusinessService, togaf:Function, togaf:OrganizationUnit,
+                         togaf:ApplicationService ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
 :LocationCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Location Catalog"@en ;
+    skos:prefLabel "Location Catalog Viewpoint"@en ;
     skos:definition "Inventory of business locations and their characteristics."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_05> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:Location ;
@@ -235,41 +286,94 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ProcessEventControlProductCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Process/Event/Control/Product Catalog"@en ;
+    skos:prefLabel "Process/Event/Control/Product Catalog Viewpoint"@en ;
     skos:definition "Inventory of business processes, events, controls, and products."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_06> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing ;
-    arch:includesConcept togaf:Process, togaf:Event, togaf:Product ;
+    arch:includesConcept togaf:Process, togaf:Event, togaf:Product, togaf:Control ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
 :ContractMeasureCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Contract/Measure Catalog"@en ;
+    skos:prefLabel "Contract/Measure Catalog Viewpoint"@en ;
     skos:definition "Inventory of contracts and service-level measures."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_07> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Governing ;
-    arch:includesConcept togaf:Contract, togaf:Measure ;
+    arch:includesConcept togaf:Contract, togaf:Measure, togaf:BusinessService,
+                         togaf:ApplicationService ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:BusinessCapabilitiesCatalog
+    a arch:Viewpoint ;
+    skos:prefLabel "Business Capabilities Catalog Viewpoint"@en ;
+    skos:definition "Inventory of the business capabilities of the enterprise."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_08> ;
+    arch:viewType arch:Catalog ;
+    arch:viewpointHasPurpose :Informing ;
+    arch:includesConcept togaf:BusinessCapability ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:ValueStreamCatalog
+    a arch:Viewpoint ;
+    skos:prefLabel "Value Stream Catalog Viewpoint"@en ;
+    skos:definition "Inventory of the value streams of the enterprise."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_09> ;
+    arch:viewType arch:Catalog ;
+    arch:viewpointHasPurpose :Informing ;
+    arch:includesConcept togaf:ValueStream ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:ValueStreamStagesCatalog
+    a arch:Viewpoint ;
+    skos:prefLabel "Value Stream Stages Catalog Viewpoint"@en ;
+    skos:definition "Inventory of the stages of each value stream and the business capabilities they use."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_10> ;
+    arch:viewType arch:Catalog ;
+    arch:viewpointHasPurpose :Informing ;
+    arch:includesConcept togaf:ValueStream, togaf:BusinessCapability ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:BusinessGlossaryCatalog
+    a arch:Viewpoint ;
+    skos:prefLabel "Business Glossary Catalog Viewpoint"@en ;
+    skos:definition "Inventory of business terms and their definitions."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_11> ;
+    arch:viewType arch:Catalog ;
+    arch:viewpointHasPurpose :Informing ;
+    arch:includesConcept togaf:BusinessInformation ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
 :BusinessInteractionMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Business Interaction Matrix"@en ;
+    skos:prefLabel "Business Interaction Matrix Viewpoint"@en ;
     skos:definition "Shows interactions between organizations and business functions."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_12> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
-    arch:includesConcept togaf:OrganizationUnit, togaf:Function ;
+    arch:includesConcept togaf:OrganizationUnit, togaf:Function, togaf:BusinessService ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
 :ActorRoleMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Actor/Role Matrix"@en ;
+    skos:prefLabel "Actor/Role Matrix Viewpoint"@en ;
     skos:definition "Maps actors to the roles they fulfill."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_13> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:Actor, togaf:Role ;
@@ -277,10 +381,47 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
+:ValueStreamCapabilityMatrix
+    a arch:Viewpoint ;
+    skos:prefLabel "Value Stream/Capability Matrix Viewpoint"@en ;
+    skos:definition "Maps value streams to the business capabilities that support them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_14> ;
+    arch:viewType arch:Matrix ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:ValueStream, togaf:BusinessCapability ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:StrategyCapabilityMatrix
+    a arch:Viewpoint ;
+    skos:prefLabel "Strategy/Capability Matrix Viewpoint"@en ;
+    skos:definition "Maps strategies to the business capabilities that support them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_15> ;
+    arch:viewType arch:Matrix ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:CourseOfAction, togaf:BusinessCapability ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:CapabilityOrganizationMatrix
+    a arch:Viewpoint ;
+    skos:prefLabel "Capability/Organization Matrix Viewpoint"@en ;
+    skos:definition "Maps business capabilities and value streams to the organization units that implement them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_16> ;
+    arch:viewType arch:Matrix ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:BusinessCapability, togaf:ValueStream, togaf:OrganizationUnit ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
 :BusinessFootprintDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Business Footprint Diagram"@en ;
+    skos:prefLabel "Business Footprint Diagram Viewpoint"@en ;
     skos:definition "Shows the links between business goals, functions, services, and organizational units."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_17> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:Goal, togaf:Function, togaf:BusinessService,
@@ -291,8 +432,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :BusinessServiceInformationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Business Service/Information Diagram"@en ;
+    skos:prefLabel "Business Service/Information Diagram Viewpoint"@en ;
     skos:definition "Shows the information needed by business services."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_18> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:BusinessService, togaf:DataEntity ;
@@ -302,8 +444,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :FunctionalDecompositionDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Functional Decomposition Diagram"@en ;
+    skos:prefLabel "Functional Decomposition Diagram Viewpoint"@en ;
     skos:definition "Shows the hierarchical decomposition of business functions."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_19> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:Function ;
@@ -311,10 +454,23 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
-:GoalObjectiveServiceDiagram
+:ProductLifecycleDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Goal/Objective/Service Diagram"@en ;
-    skos:definition "Shows how services contribute to goals and objectives."@en ;
+    skos:prefLabel "Product Lifecycle Diagram Viewpoint"@en ;
+    skos:definition "Shows the lifecycle stages of a product."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_20> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:Product ;
+    arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:GoalObjectiveBusinessServiceDiagram
+    a arch:Viewpoint ;
+    skos:prefLabel "Goal/Objective/Business Service Diagram Viewpoint"@en ;
+    skos:definition "Shows how business services contribute to goals and objectives."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_21> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:Goal, togaf:Objective, togaf:BusinessService ;
@@ -324,8 +480,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :BusinessUseCaseDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Business Use-Case Diagram"@en ;
+    skos:prefLabel "Business Use-Case Diagram Viewpoint"@en ;
     skos:definition "Shows the relationships between actors and business processes."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_22> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:Actor, togaf:Process ;
@@ -335,8 +492,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :OrganizationDecompositionDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Organization Decomposition Diagram"@en ;
+    skos:prefLabel "Organization Decomposition Diagram Viewpoint"@en ;
     skos:definition "Shows the hierarchical structure of the organization."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_23> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:OrganizationUnit ;
@@ -346,8 +504,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ProcessFlowDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Process Flow Diagram"@en ;
+    skos:prefLabel "Process Flow Diagram Viewpoint"@en ;
     skos:definition "Shows the sequence of activities in a business process."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_24> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:Process, togaf:Event ;
@@ -355,10 +514,11 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
-:EventDiagram
+:BusinessEventDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Event Diagram"@en ;
+    skos:prefLabel "Business Event Diagram Viewpoint"@en ;
     skos:definition "Shows the relationships between events, processes, and states."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_25> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:Event, togaf:Process ;
@@ -366,14 +526,31 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
-:ProductLifecycleDiagram
+# Business Capability Map: declared under phase A, and filed in phase B too.
+
+# Value Stream Map: declared under phase A, and filed in phase B too.
+
+:OrganizationMap
     a arch:Viewpoint ;
-    skos:prefLabel "Product Lifecycle Diagram"@en ;
-    skos:definition "Shows the lifecycle stages of a product."@en ;
+    skos:prefLabel "Organization Map Viewpoint"@en ;
+    skos:definition "Shows the organization units, partners, and stakeholder groups of the enterprise and how they relate to each other."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_28> ;
     arch:viewType arch:Diagram ;
-    arch:viewpointHasPurpose :Deciding ;
-    arch:includesConcept togaf:Product ;
+    arch:viewpointHasPurpose :Informing ;
+    arch:includesConcept togaf:OrganizationUnit, togaf:Actor ;
     arch:targetsStakeholder :BusinessArchitect, :BusinessOwner ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
+.
+
+:InformationMap
+    a arch:Viewpoint ;
+    skos:prefLabel "Information Map Viewpoint"@en ;
+    skos:definition "Shows the information that matters to the business and how it is related."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_29> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Informing, :Designing ;
+    arch:includesConcept togaf:BusinessInformation ;
+    arch:targetsStakeholder :BusinessArchitect, :DataArchitect ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseBVPs ;
 .
 
@@ -384,8 +561,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :DataEntityComponentCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Data Entity/Data Component Catalog"@en ;
+    skos:prefLabel "Data Entity/Data Component Catalog Viewpoint"@en ;
     skos:definition "Inventory of data entities and their mapping to data components."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_01> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:DataEntity, togaf:LogicalDataComponent,
@@ -396,8 +574,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :DataEntityBusinessFunctionMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Data Entity/Business Function Matrix"@en ;
+    skos:prefLabel "Data Entity/Business Function Matrix Viewpoint"@en ;
     skos:definition "Maps data entities to the business functions that create, read, update, or delete them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_02> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:DataEntity, togaf:Function ;
@@ -407,8 +586,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ApplicationDataMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Application/Data Matrix"@en ;
+    skos:prefLabel "Application/Data Matrix Viewpoint"@en ;
     skos:definition "Maps applications to the data entities they access."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_03> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
@@ -419,8 +599,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ConceptualDataDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Conceptual Data Diagram"@en ;
+    skos:prefLabel "Conceptual Data Diagram Viewpoint"@en ;
     skos:definition "High-level view of key data concepts and their relationships across the enterprise."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_04> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Informing, :Designing ;
     arch:includesConcept togaf:DataEntity ;
@@ -430,8 +611,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :LogicalDataDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Logical Data Diagram"@en ;
+    skos:prefLabel "Logical Data Diagram Viewpoint"@en ;
     skos:definition "Shows the logical structure of data entities and their relationships."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_05> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:DataEntity, togaf:LogicalDataComponent ;
@@ -441,8 +623,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :DataDisseminationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Data Dissemination Diagram"@en ;
+    skos:prefLabel "Data Dissemination Diagram Viewpoint"@en ;
     skos:definition "Shows how data flows between applications and business services."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_06> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:DataEntity, togaf:LogicalApplicationComponent ;
@@ -452,8 +635,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :DataSecurityDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Data Security Diagram"@en ;
+    skos:prefLabel "Data Security Diagram Viewpoint"@en ;
     skos:definition "Shows data security classifications and access controls."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_07> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Governing ;
     arch:includesConcept togaf:DataEntity ;
@@ -463,8 +647,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :DataMigrationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Data Migration Diagram"@en ;
+    skos:prefLabel "Data Migration Diagram Viewpoint"@en ;
     skos:definition "Shows the migration of data from source to target systems."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_08> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:DataEntity, togaf:PhysicalDataComponent ;
@@ -474,8 +659,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :DataLifecycleDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Data Lifecycle Diagram"@en ;
+    skos:prefLabel "Data Lifecycle Diagram Viewpoint"@en ;
     skos:definition "Shows the lifecycle stages of data entities."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_09> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Governing ;
     arch:includesConcept togaf:DataEntity ;
@@ -490,31 +676,35 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ApplicationPortfolioCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Application Portfolio Catalog"@en ;
+    skos:prefLabel "Application Portfolio Catalog Viewpoint"@en ;
     skos:definition "Inventory of all applications with key attributes."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_01> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Deciding, :Informing ;
-    arch:includesConcept togaf:LogicalApplicationComponent,
-                         togaf:PhysicalApplicationComponent ;
+    arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
+                         togaf:ApplicationService ;
     arch:targetsStakeholder :ApplicationArchitect, :EnterpriseArchitect ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
 .
 
 :InterfaceCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Interface Catalog"@en ;
+    skos:prefLabel "Interface Catalog Viewpoint"@en ;
     skos:definition "Inventory of application interfaces and their characteristics."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_02> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing ;
-    arch:includesConcept togaf9:ApplicationInterface ;
+    arch:includesConcept togaf9:ApplicationInterface, togaf:LogicalApplicationComponent,
+                         togaf:PhysicalApplicationComponent ;
     arch:targetsStakeholder :ApplicationArchitect ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
 .
 
 :ApplicationOrganizationMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Application/Organization Matrix"@en ;
+    skos:prefLabel "Application/Organization Matrix Viewpoint"@en ;
     skos:definition "Maps applications to the organizations that use them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_03> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
@@ -525,8 +715,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :RoleApplicationMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Role/Application Matrix"@en ;
+    skos:prefLabel "Role/Application Matrix Viewpoint"@en ;
     skos:definition "Maps roles to the applications they use."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_04> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:Role, togaf:LogicalApplicationComponent,
@@ -537,8 +728,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ApplicationFunctionMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Application/Function Matrix"@en ;
+    skos:prefLabel "Application/Function Matrix Viewpoint"@en ;
     skos:definition "Maps applications to the business functions they support."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_05> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
@@ -549,8 +741,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :TOGAFApplicationInteractionMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Application Interaction Matrix"@en ;
+    skos:prefLabel "Application Interaction Matrix Viewpoint"@en ;
     skos:definition "Maps application-to-application interactions and dependencies."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_06> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:LogicalApplicationComponent,
@@ -561,8 +754,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ApplicationCommunicationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Application Communication Diagram"@en ;
+    skos:prefLabel "Application Communication Diagram Viewpoint"@en ;
     skos:definition "Shows communication flows between applications."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_07> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
@@ -573,8 +767,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ApplicationUserLocationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Application and User Location Diagram"@en ;
+    skos:prefLabel "Application and User Location Diagram Viewpoint"@en ;
     skos:definition "Shows the geographic distribution of applications and their users."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_08> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:PhysicalApplicationComponent, togaf:Location ;
@@ -584,8 +779,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ApplicationUseCaseDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Application Use-Case Diagram"@en ;
+    skos:prefLabel "Application Use-Case Diagram Viewpoint"@en ;
     skos:definition "Shows the relationships between actors and application functions."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_09> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:Actor, togaf:LogicalApplicationComponent ;
@@ -593,10 +789,24 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
 .
 
+:EnterpriseManageabilityDiagram
+    a arch:Viewpoint ;
+    skos:prefLabel "Enterprise Manageability Diagram Viewpoint"@en ;
+    skos:definition "Shows the application and technology components that support the operation and management of applications."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_10> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Designing ;
+    arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
+                         togaf:LogicalTechnologyComponent, togaf:PhysicalTechnologyComponent ;
+    arch:targetsStakeholder :ApplicationArchitect, :TechnologyArchitect ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
+.
+
 :ProcessApplicationRealizationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Process/Application Realization Diagram"@en ;
+    skos:prefLabel "Process/Application Realization Diagram Viewpoint"@en ;
     skos:definition "Shows how applications realize business processes."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_11> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:Process, togaf:LogicalApplicationComponent,
@@ -605,14 +815,39 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
 .
 
+:SoftwareEngineeringDiagram
+    a arch:Viewpoint ;
+    skos:prefLabel "Software Engineering Diagram Viewpoint"@en ;
+    skos:definition "Shows how applications are broken down into parts for software development."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_12> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Designing ;
+    arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent ;
+    arch:targetsStakeholder :ApplicationArchitect ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
+.
+
 :ApplicationMigrationDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Application Migration Diagram"@en ;
+    skos:prefLabel "Application Migration Diagram Viewpoint"@en ;
     skos:definition "Shows the migration path from baseline to target application landscape."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_13> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Deciding, :Governing ;
     arch:includesConcept togaf:PhysicalApplicationComponent, togaf9:Plateau ;
     arch:targetsStakeholder :ApplicationArchitect, :EnterpriseArchitect ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
+.
+
+:SoftwareDistributionDiagram
+    a arch:Viewpoint ;
+    skos:prefLabel "Software Distribution Diagram Viewpoint"@en ;
+    skos:definition "Shows how application software is distributed across locations."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_05_14> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Designing ;
+    arch:includesConcept togaf:PhysicalApplicationComponent, togaf:Location ;
+    arch:targetsStakeholder :ApplicationArchitect, :TechnologyArchitect ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseCAppVPs ;
 .
 
@@ -623,31 +858,35 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :TechnologyStandardsCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Technology Standards Catalog"@en ;
+    skos:prefLabel "Technology Standards Catalog Viewpoint"@en ;
     skos:definition "Inventory of technology standards and their lifecycle status."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_01> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Governing ;
-    arch:includesConcept togaf:LogicalTechnologyComponent ;
+    arch:includesConcept togaf:LogicalTechnologyComponent, togaf:TechnologyService,
+                         togaf:PhysicalTechnologyComponent ;
     arch:targetsStakeholder :TechnologyArchitect, :EnterpriseArchitect ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
 .
 
 :TechnologyPortfolioCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Technology Portfolio Catalog"@en ;
+    skos:prefLabel "Technology Portfolio Catalog Viewpoint"@en ;
     skos:definition "Inventory of technology products and platforms."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_02> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Deciding, :Informing ;
     arch:includesConcept togaf:LogicalTechnologyComponent, togaf:PhysicalTechnologyComponent,
-                         togaf9:Platform ;
+                         togaf9:Platform, togaf:TechnologyService ;
     arch:targetsStakeholder :TechnologyArchitect, :EnterpriseArchitect ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
 .
 
 :ApplicationTechnologyMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Application/Technology Matrix"@en ;
+    skos:prefLabel "Application/Technology Matrix Viewpoint"@en ;
     skos:definition "Maps applications to the technology components that support them."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_03> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:PhysicalApplicationComponent, togaf:PhysicalTechnologyComponent ;
@@ -655,22 +894,11 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
 .
 
-:SystemTechnologyMatrix
-    a arch:Viewpoint ;
-    skos:prefLabel "System/Technology Matrix"@en ;
-    skos:definition "Maps systems to the technology platforms they depend on."@en ;
-    arch:viewType arch:Matrix ;
-    arch:viewpointHasPurpose :Deciding ;
-    arch:includesConcept togaf:PhysicalApplicationComponent,
-                         togaf:PhysicalTechnologyComponent ;
-    arch:targetsStakeholder :TechnologyArchitect ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
-.
-
 :EnvironmentsLocationsDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Environments and Locations Diagram"@en ;
+    skos:prefLabel "Environments and Locations Diagram Viewpoint"@en ;
     skos:definition "Shows the distribution of technology across environments and locations."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_04> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Informing ;
     arch:includesConcept togaf:PhysicalTechnologyComponent, togaf:Location ;
@@ -680,8 +908,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :PlatformDecompositionDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Platform Decomposition Diagram"@en ;
+    skos:prefLabel "Platform Decomposition Diagram Viewpoint"@en ;
     skos:definition "Shows the decomposition of technology platforms into components."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_05> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf9:Platform, togaf:LogicalTechnologyComponent,
@@ -690,10 +919,24 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
 .
 
+:ProcessingDiagram
+    a arch:Viewpoint ;
+    skos:prefLabel "Processing Diagram Viewpoint"@en ;
+    skos:definition "Shows how application components are deployed and run on technology components."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_06> ;
+    arch:viewType arch:Diagram ;
+    arch:viewpointHasPurpose :Designing ;
+    arch:includesConcept togaf:LogicalApplicationComponent, togaf:PhysicalApplicationComponent,
+                         togaf:LogicalTechnologyComponent, togaf:PhysicalTechnologyComponent ;
+    arch:targetsStakeholder :TechnologyArchitect, :ApplicationArchitect ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
+.
+
 :NetworkedComputingDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Networked Computing/Hardware Diagram"@en ;
+    skos:prefLabel "Networked Computing/Hardware Diagram Viewpoint"@en ;
     skos:definition "Shows the physical hardware and network topology."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_07> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:PhysicalTechnologyComponent ;
@@ -701,10 +944,11 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseDVPs ;
 .
 
-:CommunicationsEngineeringDiagram
+:NetworkCommunicationsDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Communications Engineering Diagram"@en ;
-    skos:definition "Shows the detailed communications infrastructure."@en ;
+    skos:prefLabel "Network and Communications Diagram Viewpoint"@en ;
+    skos:definition "Shows the network and communications infrastructure."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_06_08> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Designing ;
     arch:includesConcept togaf:PhysicalTechnologyComponent, togaf9:TechnologyInterface ;
@@ -719,8 +963,9 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :ProjectContextDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Project Context Diagram"@en ;
+    skos:prefLabel "Project Context Diagram Viewpoint"@en ;
     skos:definition "Shows the scope and context of implementation projects."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_07_01> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Deciding ;
     arch:includesConcept togaf:WorkPackage, togaf:Capability, togaf:Gap ;
@@ -730,12 +975,49 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :BenefitsDiagram
     a arch:Viewpoint ;
-    skos:prefLabel "Benefits Diagram"@en ;
+    skos:prefLabel "Benefits Diagram Viewpoint"@en ;
     skos:definition "Shows the expected benefits and their relationships to architecture changes."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_07_02> ;
     arch:viewType arch:Diagram ;
     arch:viewpointHasPurpose :Deciding, :Informing ;
     arch:includesConcept togaf:Goal, togaf:Objective, togaf:WorkPackage ;
     arch:targetsStakeholder :EnterpriseArchitect, :BusinessOwner, :CIO ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseEVPs ;
+.
+
+:ImplementationFactorCatalog
+    a arch:Viewpoint ;
+    skos:prefLabel "Implementation Factor Catalog Viewpoint"@en ;
+    skos:definition "Lists the factors that affect implementation and migration."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#_implementation_factor_catalog> ;
+    arch:viewType arch:Catalog ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:WorkPackage, togaf:Gap, togaf:Capability, togaf:Assumption ;
+    arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseEVPs ;
+.
+
+:ConsolidatedGapsSolutionsDependenciesMatrix
+    a arch:Viewpoint ;
+    skos:prefLabel "Consolidated Gaps, Solutions, and Dependencies Matrix Viewpoint"@en ;
+    skos:definition "Consolidates the gaps of all architecture domains, with potential solutions and dependencies."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#_consolidated_gaps_solutions_and_dependencies_matrix> ;
+    arch:viewType arch:Matrix ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:Gap, togaf9:Plateau ;
+    arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseEVPs ;
+.
+
+:ArchitectureDefinitionIncrementsTable
+    a arch:Viewpoint ;
+    skos:prefLabel "Architecture Definition Increments Table Viewpoint"@en ;
+    skos:definition "Shows what each project adds in each transition architecture."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#_architecture_definition_increments_table> ;
+    arch:viewType arch:Matrix ;
+    arch:viewpointHasPurpose :Deciding ;
+    arch:includesConcept togaf:WorkPackage ;
+    arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseEVPs ;
 .
 
@@ -744,91 +1026,28 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 # Phase F: Migration Planning
 #################################################################
 
-:ImplementationFactorMatrix
+:TransitionArchitectureStateEvolutionTable
     a arch:Viewpoint ;
-    skos:prefLabel "Implementation Factor Matrix"@en ;
-    skos:definition "Captures factors affecting migration including risks, costs, and business value for each work package."@en ;
+    skos:prefLabel "Transition Architecture State Evolution Table Viewpoint"@en ;
+    skos:definition "Shows the state of each service in each transition architecture."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#_transition_architecture_state_evolution_table> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
-    arch:includesConcept togaf:WorkPackage, togaf:Gap, togaf:Capability ;
+    arch:includesConcept togaf:ApplicationService, togaf:TechnologyService ;
     arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
     skos:inScheme :ViewpointCatalog ; skos:broader :PhaseFVPs ;
 .
 
-:ConsolidatedGapMatrix
+:BusinessValueRiskMatrix
     a arch:Viewpoint ;
-    skos:prefLabel "Consolidated Gap Matrix"@en ;
-    skos:definition "Consolidates all gaps identified across business, data, application, and technology domains."@en ;
+    skos:prefLabel "Business Value and Risk Matrix Viewpoint"@en ;
+    skos:definition "Assesses projects by business value and risk."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#_business_value_and_risk_matrix> ;
     arch:viewType arch:Matrix ;
     arch:viewpointHasPurpose :Deciding ;
-    arch:includesConcept togaf:Gap, togaf9:Plateau ;
-    arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseFVPs ;
-.
-
-:ArchitectureRoadmapDiagram
-    a arch:Viewpoint ;
-    skos:prefLabel "Architecture Roadmap Diagram"@en ;
-    skos:definition "Shows the timeline of transition architectures from baseline to target state."@en ;
-    arch:viewType arch:Diagram ;
-    arch:viewpointHasPurpose :Deciding, :Informing ;
-    arch:includesConcept togaf9:Plateau, togaf:WorkPackage, togaf:Capability ;
-    arch:targetsStakeholder :EnterpriseArchitect, :CIO, :ProjectManager ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseFVPs ;
-.
-
-
-#################################################################
-# Phase G: Implementation Governance
-#################################################################
-
-:ImplementationGovernanceDiagram
-    a arch:Viewpoint ;
-    skos:prefLabel "Implementation Governance Diagram"@en ;
-    skos:definition "Shows governance checkpoints, compliance criteria, and oversight responsibilities during implementation."@en ;
-    arch:viewType arch:Diagram ;
-    arch:viewpointHasPurpose :Governing ;
-    arch:includesConcept togaf:WorkPackage, togaf9:Deliverable, togaf9:Plateau ;
-    arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseGVPs ;
-.
-
-:ArchitectureContractDocument
-    a arch:Viewpoint ;
-    skos:prefLabel "Architecture Contract"@en ;
-    skos:definition "Formal agreement on deliverables, quality criteria, and fitness-for-purpose between architecture and implementation teams."@en ;
-    arch:viewType arch:Catalog ;
-    arch:viewpointHasPurpose :Governing ;
-    arch:includesConcept togaf9:Deliverable, togaf:WorkPackage, togaf:Contract ;
+    arch:includesConcept togaf:WorkPackage ;
     arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager, :CIO ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseGVPs ;
-.
-
-
-#################################################################
-# Phase H: Architecture Change Management
-#################################################################
-
-:ChangeRequestMatrix
-    a arch:Viewpoint ;
-    skos:prefLabel "Change Request Matrix"@en ;
-    skos:definition "Tracks change requests, their impact on the architecture, and disposition status."@en ;
-    arch:viewType arch:Matrix ;
-    arch:viewpointHasPurpose :Governing, :Deciding ;
-    arch:includesConcept togaf:Gap, togaf:Requirement, togaf:Capability ;
-    arch:targetsStakeholder :EnterpriseArchitect, :ProjectManager ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseHVPs ;
-.
-
-:ArchitectureComplianceReview
-    a arch:Viewpoint ;
-    skos:prefLabel "Architecture Compliance Review"@en ;
-    skos:definition "Assesses compliance of the implemented architecture against the target architecture and architecture contracts."@en ;
-    arch:viewType arch:Catalog ;
-    arch:viewpointHasPurpose :Governing ;
-    arch:includesConcept togaf9:Deliverable, togaf:Contract, togaf:Gap ;
-    arch:targetsStakeholder :EnterpriseArchitect, :CIO ;
-    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseHVPs ;
+    skos:inScheme :ViewpointCatalog ; skos:broader :PhaseFVPs ;
 .
 
 
@@ -838,11 +1057,12 @@ ISO/IEC/IEEE 42010 does not prescribe a specific grouping.'''@en ;
 
 :RequirementsCatalog
     a arch:Viewpoint ;
-    skos:prefLabel "Requirements Catalog"@en ;
+    skos:prefLabel "Requirements Catalog Viewpoint"@en ;
     skos:definition "Comprehensive list of all architecture requirements, constraints, and assumptions across ADM phases."@en ;
+    dcterms:source <https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_08_01> ;
     arch:viewType arch:Catalog ;
     arch:viewpointHasPurpose :Informing, :Governing ;
-    arch:includesConcept togaf:Requirement, togaf:Constraint, togaf:Assumption ;
+    arch:includesConcept togaf:Requirement, togaf:Constraint, togaf:Assumption, togaf:Gap ;
     arch:targetsStakeholder :EnterpriseArchitect, :BusinessArchitect, :ProjectManager ;
     skos:inScheme :ViewpointCatalog ; skos:broader :RequirementsManagementVPs ;
 .
